@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="꼼므오베레(Commuovere) 그림책 동아리 도서 200권 아카이브 — 주제 태그, 표지, 작가·출판사로 찾아보기." />
+<meta name="theme-color" content="#FAF8F5" />
+<meta name="robots" content="noindex, nofollow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Commuovere — 그림책 동아리 아카이브" />
+<meta property="og:description" content="꼼므오베레 그림책 동아리 도서 200권, 주제별로 한눈에." />
+<meta property="og:image" content="covers/1.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23D97706'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='serif'%3EC%3C/text%3E%3C/svg%3E" />
+<title>Commuovere — 그림책 동아리 아카이브</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --surface-2: #F5F2EC;
+    --text: #1C1917;
+    --text-2: #57534E;
+    --muted: #78716C;
+    --border: #E7E2D9;
+    --accent: #D97706;
+    --accent-hover: #B45309;
+    --accent-soft: #FEF3C7;
+    --accent-text: #92400E;
+    --danger: #DC2626;
+    --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+    --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171513;
+      --surface: #221F1C;
+      --surface-2: #2B2723;
+      --text: #F5F5F4;
+      --text-2: #D6D3D1;
+      --muted: #A8A29E;
+      --border: #38332E;
+      --accent: #F59E0B;
+      --accent-hover: #D97706;
+      --accent-soft: #451A03;
+      --accent-text: #FDE68A;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  a { color: inherit; text-decoration: none; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 14px; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: var(--shadow-sm);
+  }
+  .brand-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .brand-title { font-family: 'Hahmlet', 'Pretendard', serif; font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .brand-badge {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-text);
+  }
+  .brand-sub { font-size: 12px; color: var(--muted); margin: 1px 0 0; }
+
+  .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  /* Main */
+  main { padding-top: 14px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Controls card */
+  .controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 10px;
+    min-width: 0;
+  }
+  .controls-row { display: flex; flex-direction: column; gap: 8px; }
+  @media (min-width: 720px) {
+    .controls-row { flex-direction: row; align-items: center; }
+  }
+  .search-group { display: flex; gap: 8px; flex: 1; min-width: 0; flex-direction: column; }
+  @media (min-width: 520px) {
+    .search-group { flex-direction: row; }
+  }
+  .select-input {
+    padding: 9px 11px; border-radius: 11px; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    outline: none;
+  }
+  .search-box { position: relative; flex: 1; min-width: 0; }
+  .search-icon {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); pointer-events: none; display: flex;
+  }
+  .search-input {
+    width: 100%; padding: 9px 34px 9px 34px; border-radius: 11px; font-size: 13.5px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    outline: none;
+  }
+  .search-input:focus, .select-input:focus { border-color: var(--accent); }
+  .clear-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    width: 24px; height: 24px; border-radius: 6px;
+    display: none; align-items: center; justify-content: center; color: var(--muted);
+  }
+  .clear-btn.show { display: flex; }
+
+  .sort-view-group { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+  .view-toggle {
+    display: inline-flex; padding: 3px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); gap: 2px;
+  }
+  .view-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--muted);
+  }
+  .view-btn.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+
+  /* Tag filter chips */
+  .tag-bar {
+    display: flex; align-items: center; gap: 6px;
+    overflow-x: auto; padding-bottom: 2px; min-width: 0;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .tag-bar::-webkit-scrollbar { display: none; }
+  .tag-chip {
+    flex-shrink: 0; padding: 6px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+    transition: all 0.15s;
+  }
+  .tag-chip.active { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 600; }
+
+  /* Meta bar */
+  .meta-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 0 2px; font-size: 13px; color: var(--text-2);
+  }
+  .meta-count strong { color: var(--accent); font-weight: 700; }
+  .reset-link { color: var(--accent); font-size: 12px; font-weight: 600; display: none; }
+  .reset-link.show { display: inline; }
+  .hint-text { font-size: 11.5px; color: var(--muted); }
+
+  /* Grid View */
+  .grid-view {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 580px) { .grid-view { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+  @media (min-width: 860px) { .grid-view { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .grid-view { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  .book-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 10px;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+  .book-cover-btn {
+    position: relative; width: 100%; aspect-ratio: 3 / 4;
+    border-radius: 10px; overflow: hidden; margin-bottom: 9px;
+    background: var(--surface-2); text-align: left; display: block;
+    box-shadow: inset 6px 0 10px -4px rgba(0, 0, 0, 0.22), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+  }
+  .book-cover-img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--surface-2); }
+  .book-cover-gen {
+    width: 100%; height: 100%; padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: #fff;
+  }
+  .gen-tag { font-size: 10px; font-weight: 600; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gen-title {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 13.5px; font-weight: 700; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .gen-author {
+    font-size: 10.5px; opacity: 0.92; border-top: 1px solid rgba(255,255,255,0.25);
+    padding-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .edit-pill {
+    position: absolute; bottom: 6px; right: 6px;
+    padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 600;
+    background: rgba(28, 25, 23, 0.72); color: #fff;
+  }
+
+  .book-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-width: 0; }
+  .book-title {
+    font-size: 13.5px; font-weight: 700; color: var(--text); margin: 0 0 3px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .book-author { font-size: 11.5px; color: var(--text-2); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book-pub { font-size: 11px; color: var(--muted); margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book-tag-btn {
+    display: inline-block; max-width: 100%; padding: 3px 8px; border-radius: 6px;
+    font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* Table View */
+  .table-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm);
+    display: none;
+  }
+  .table-card.show { display: block; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; min-width: 580px; }
+  th {
+    padding: 11px 12px; font-size: 11.5px; font-weight: 600; color: var(--muted);
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .thumb-btn {
+    width: 38px; height: 50px; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+  }
+  .row-edit-btn {
+    padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--text-2);
+  }
+
+  /* Empty */
+  .empty-state {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 44px 20px; text-align: center;
+  }
+  .empty-state.show { display: block; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 60;
+    background: rgba(0, 0, 0, 0.5); padding: 16px;
+    align-items: center; justify-content: center;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; width: 100%; max-width: 440px;
+    max-height: 88vh; overflow-y: auto; padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-head h2 { margin: 0; font-size: 17px; font-weight: 700; }
+  .form-group { margin-bottom: 12px; }
+  .form-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 5px; }
+  .form-input {
+    width: 100%; padding: 9px 11px; border-radius: 10px; font-size: 13.5px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); outline: none;
+  }
+  .form-input:focus { border-color: var(--accent); }
+  .cover-picker { display: flex; align-items: center; gap: 12px; }
+  .cover-preview {
+    width: 60px; height: 80px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); overflow: hidden; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; color: var(--muted);
+  }
+  .cover-preview img { width: 100%; height: 100%; object-fit: cover; }
+  .cover-controls { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .upload-label {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    background: var(--surface-2); color: var(--text); cursor: pointer;
+  }
+  .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; }
+  .modal-foot-right { display: flex; gap: 8px; margin-left: auto; }
+  .btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+
+  /* Toast */
+  .toast {
+    display: none; position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%); z-index: 80;
+    padding: 9px 16px; border-radius: 10px;
+    background: #1C1917; color: #fff; font-size: 12.5px; font-weight: 600;
+    box-shadow: var(--shadow-md); white-space: nowrap;
+  }
+  .toast.show { display: block; }
+  .site-foot {
+    max-width: 1200px; margin: 26px auto 0; padding: 16px 14px 0;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 11.5px; line-height: 1.6;
+  }
+  .site-foot p { margin: 0 0 4px; }
+  .site-foot strong { color: var(--text-2); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div>
+        <div class="brand-title-row">
+          <h1 class="brand-title">Commuovere</h1>
+          <span class="brand-badge">그림책 목록</span>
+        </div>
+        <p class="brand-sub">동아리 패들렛 그림책 한눈에 보기</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="exportCsvBtn" type="button" class="btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>CSV 저장</span>
+      </button>
+      <button id="openAddModalBtn" type="button" class="btn btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>새 그림책</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="controls-card">
+    <div class="controls-row">
+      <div class="search-group">
+        <select id="searchField" aria-label="검색 대상" class="select-input">
+          <option value="all">전체 검색 (제목·작가·출판사·태그)</option>
+          <option value="title">제목</option>
+          <option value="author">작가</option>
+          <option value="publisher">출판사</option>
+          <option value="tag">#태그된 주제</option>
+        </select>
+        <div class="search-box">
+          <span class="search-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="searchInput" type="text" placeholder="제목, 작가, 출판사 또는 #태그 입력..." class="search-input" />
+          <button id="clearSearchBtn" type="button" aria-label="검색어 지우기" class="clear-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sort-view-group">
+        <select id="sortSelect" aria-label="정렬 기준" class="select-input">
+          <option value="default">패들렛 순</option>
+          <option value="title">제목 가나다순</option>
+          <option value="author">작가 가나다순</option>
+          <option value="publisher">출판사순</option>
+          <option value="tag">주제 태그순</option>
+        </select>
+        <div class="view-toggle">
+          <button id="viewGridBtn" type="button" class="view-btn active">카드</button>
+          <button id="viewTableBtn" type="button" class="view-btn">목록</button>
+        </div>
+      </div>
+    </div>
+    <div class="tag-bar" id="tagFilterBar"></div>
+  </section>
+
+  <div class="meta-bar">
+    <span class="meta-count">총 <span id="totalCount">0</span>권 중 <strong id="filteredCount">0</strong>권 표시 중</span>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button id="resetFiltersBtn" type="button" class="reset-link">필터 초기화</button>
+      <span class="hint-text">표지를 누르면 정보·표지 수정</span>
+    </div>
+  </div>
+
+  <div id="emptyState" class="empty-state">
+    <p style="font-size:15px;font-weight:700;margin:0 0 6px;">검색 결과가 없습니다</p>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">다른 검색어나 #태그 주제를 선택해 보세요.</p>
+    <button id="emptyResetBtn" type="button" class="btn btn-primary">전체 목록 보기</button>
+  </div>
+
+  <section id="gridView" class="grid-view"></section>
+
+  <section id="tableView" class="table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:62px;text-align:center;">표지</th>
+            <th>제목</th>
+            <th>작가</th>
+            <th>출판사</th>
+            <th>#태그된 주제</th>
+            <th style="width:70px;text-align:center;">관리</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><strong>꼼므오베레 그림책 아카이브</strong> · 그림책 동아리 「Commuovere」 도서 200권</p>
+  <p>표지 출처: 알라딘 · Open Library 도서 정보. 표지·정보를 고치거나 책을 추가하면 그 내용은 이 브라우저에만 저장됩니다.</p>
+</footer>
+
+<div id="bookModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">새 그림책 추가</h2>
+      <button id="closeModalBtn" type="button" aria-label="닫기" style="padding:4px;color:var(--muted);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="bookForm">
+      <input type="hidden" id="editBookId" />
+      <div class="form-group">
+        <label class="form-label">책 표지 사진 (선택)</label>
+        <div class="cover-picker">
+          <div id="modalCoverPreview" class="cover-preview">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="cover-controls">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label class="upload-label">
+                <span>사진 업로드</span>
+                <input id="coverFileInput" type="file" accept="image/*" style="display:none;" />
+              </label>
+              <button id="removeCoverBtn" type="button" style="display:none;font-size:12px;color:var(--danger);font-weight:600;">사진 지우기</button>
+            </div>
+            <input id="coverUrlInput" type="url" placeholder="또는 표지 이미지 주소(URL)" class="form-input" style="font-size:12px;padding:7px 9px;" />
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="bookTitleInput" class="form-label">제목 *</label>
+        <input id="bookTitleInput" type="text" required placeholder="예: 오늘은 나의 생일이야" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label for="bookAuthorInput" class="form-label">작가 *</label>
+        <input id="bookAuthorInput" type="text" required placeholder="예: 진은영 시, 이수지 그림" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label for="bookPublisherInput" class="form-label">출판사</label>
+        <input id="bookPublisherInput" type="text" placeholder="예: 초록귤" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label for="bookTagInput" class="form-label">#태그된 주제 *</label>
+        <select id="bookTagInput" required class="form-input"></select>
+      </div>
+      <div class="modal-foot">
+        <button id="deleteBookBtn" type="button" class="btn btn-danger" style="display:none;">삭제</button>
+        <div class="modal-foot-right">
+          <button id="cancelModalBtn" type="button" class="btn">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const TAG_STYLES = {
+'#시 그림책': { bg: '#FEF3C7', text: '#92400E', cover: '#F59E0B', accent: '#FEF3C7' },
+'#글 없는 그림책': { bg: '#E0F2FE', text: '#075985', cover: '#0284C7', accent: '#E0F2FE' },
+'#내가 영업하고 싶은 작가(책)': { bg: '#FCE7F3', text: '#9D174D', cover: '#DB2777', accent: '#FCE7F3' },
+'#나의 베스트 그림책': { bg: '#FFE4E6', text: '#9F1239', cover: '#E11D48', accent: '#FFE4E6' },
+'#소재가 특별한 그림책': { bg: '#EDE9FE', text: '#5B21B6', cover: '#7C3AED', accent: '#EDE9FE' },
+'#집에 관한 책': { bg: '#FFEDD5', text: '#9A3412', cover: '#EA580C', accent: '#FFEDD5' },
+'#죽음에 관한 책': { bg: '#E2E8F0', text: '#334155', cover: '#475569', accent: '#E2E8F0' },
+'#색에 관한 책': { bg: '#DCFCE7', text: '#166534', cover: '#16A34A', accent: '#DCFCE7' },
+'#한국적인 그림책': { bg: '#CCFBF1', text: '#115E59', cover: '#0D9488', accent: '#CCFBF1' },
+'#형태가 독특한 그림책': { bg: '#E0E7FF', text: '#3730A3', cover: '#4F46E5', accent: '#E0E7FF' },
+'#간식을 주제로 한 그림책': { bg: '#FEF9C3', text: '#854D0E', cover: '#CA8A04', accent: '#FEF9C3' },
+'#탈 것을 주제로 한 그림책': { bg: '#F3E8FF', text: '#6B21A8', cover: '#9333EA', accent: '#F3E8FF' },
+'#10살에게 소개하는 책 & 그림책 교과서': { bg: '#F1F5F9', text: '#1E293B', cover: '#334155', accent: '#F1F5F9' }
+};
+const INITIAL_BOOKS = [
+// #시 그림책
+{ id: 1, title: '오늘은 나의 생일이야', author: '진은영 시, 이수지 그림', publisher: '초록귤', tag: '#시 그림책', cover: 'covers/1.jpg' },
+
+{ id: 2, title: '비에 지지 않고', author: '미야자와 겐지 글, 고정순 그림, 권정생 역', publisher: '길벗어린이', tag: '#시 그림책', cover: 'covers/2.jpg' },
+
+{ id: 3, title: '선생님 과자', author: '장명용 글, 김유대 그림', publisher: '창비', tag: '#시 그림책', cover: 'covers/3.jpg' },
+
+{ id: 4, title: '새봄의 노래', author: '로버트 브라우닝 시, 도휘경 그림, 양재희 역', publisher: '이루리북스', tag: '#시 그림책', cover: 'covers/4.jpg' },
+
+{ id: 5, title: '삶이 당신을', author: '알렉산드르 푸시킨 글, 도휘경 그림, 양재희 역', publisher: '북극곰', tag: '#시 그림책', cover: 'covers/5.jpg' },
+
+// #글 없는 그림책
+{ id: 6, title: '구멍과 나', author: '미란', publisher: '향출판사', tag: '#글 없는 그림책', cover: 'covers/6.jpg' },
+
+{ id: 7, title: '찾습니다', author: '제프 뉴먼 글, 래리 데이 그림', publisher: '보물창고', tag: '#글 없는 그림책', cover: 'covers/7.jpg' },
+
+{ id: 8, title: '우리의 시간', author: '안데르스 홀메르', publisher: '뜨인돌', tag: '#글 없는 그림책', cover: 'covers/8.jpg' },
+
+{ id: 9, title: '악어씨의 직업', author: '조반나 조볼리 기획, 마리아키아라 디 조르조 그림', publisher: '한솔수북', tag: '#글 없는 그림책', cover: 'covers/9.jpg' },
+
+{ id: 10, title: '알', author: '이기훈', publisher: '비룡소', tag: '#글 없는 그림책', cover: 'covers/10.jpg' },
+
+{ id: 11, title: '도착', author: '숀 탠', publisher: '사계절', tag: '#글 없는 그림책', cover: 'covers/11.jpg' },
+
+{ id: 12, title: '별 만드는 사람들', author: '곽수진 그림, 김지유 역', publisher: '언제나북스', tag: '#글 없는 그림책', cover: 'covers/12.jpg' },
+
+{ id: 13, title: '이상한 그림책', author: '안노 미쓰마사', publisher: '비룡소', tag: '#글 없는 그림책', cover: 'covers/13.jpg' },
+
+{ id: 14, title: '빨간 풍선의 모험', author: '옐라 마리', publisher: '시공주니어', tag: '#글 없는 그림책', cover: 'covers/14.jpg' },
+
+{ id: 15, title: '사자와 생쥐', author: '제리 핑크니', publisher: '별천지', tag: '#글 없는 그림책', cover: 'covers/15.jpg' },
+
+{ id: 16, title: '구름공항', author: '데이비드 위즈너', publisher: '시공주니어', tag: '#글 없는 그림책', cover: 'covers/16.jpg' },
+
+{ id: 17, title: '어느날 똑똑', author: '박지희', publisher: '북극곰', tag: '#글 없는 그림책', cover: 'covers/17.jpg' },
+
+{ id: 18, title: '시간 상자', author: '데이비드 위즈너', publisher: '시공주니어', tag: '#글 없는 그림책', cover: 'covers/18.jpg' },
+
+{ id: 19, title: '이상한 나라의 앨리스', author: '이수지', publisher: '비룡소', tag: '#글 없는 그림책', cover: 'covers/19.jpg' },
+
+{ id: 20, title: '엄청난 눈', author: '박현민', publisher: '달그림', tag: '#글 없는 그림책', cover: 'covers/20.jpg' },
+
+{ id: 21, title: '숨', author: '노인경', publisher: '문학동네', tag: '#글 없는 그림책', cover: 'covers/21.jpg' },
+
+// #내가 영업하고 싶은 작가(책)
+{ id: 22, title: '눈 내리는 저녁 숲가에 멈춰 서서', author: '로버트 프로스트 글, 수잔 제퍼스 그림', publisher: '살림어린이', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/22.jpg' },
+
+{ id: 23, title: '오모리가 아무리', author: '최민지', publisher: '위즈덤하우스', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/23.jpg' },
+
+{ id: 24, title: '왜 우니?', author: '소복이', publisher: '사계절', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/24.jpg' },
+
+{ id: 25, title: '크리스마스 선물', author: '존 버닝햄', publisher: '시공주니어', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/25.jpg' },
+
+{ id: 26, title: '진짜 엄마 진짜 아빠', author: '박연철', publisher: '미기재', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/26.jpg' },
+
+{ id: 27, title: '모르는게 없던 척척박사 후안에게 닥친 끝없는 시련과 고난에 대하여', author: '박연철', publisher: '미기재', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/27.jpg' },
+
+{ id: 28, title: '기울어진 탑과 유령 가족 / 유령 가족과 기울어진 탑', author: '박연철', publisher: '미기재', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/28.jpg' },
+
+{ id: 29, title: '피노키오는 왜 엄펑소니를 꿀꺽했을까?', author: '박연철', publisher: '미기재', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/29.jpg' },
+
+{ id: 30, title: '아빠는 회사에서 내 생각해? (김영진 작가 소개)', author: '김영진', publisher: '미기재', tag: '#내가 영업하고 싶은 작가(책)', cover: 'covers/30.jpg' },
+
+// #나의 베스트 그림책
+{ id: 31, title: '세상달강', author: '권정생 글, 김세현 그림', publisher: '한울림어린이', tag: '#나의 베스트 그림책', cover: 'covers/31.jpg' },
+
+{ id: 32, title: '우화', author: '이보나 흐미엘레프스카', publisher: '비룡소', tag: '#나의 베스트 그림책', cover: 'covers/32.jpg' },
+
+{ id: 33, title: '눈보라', author: '강경수', publisher: '창비', tag: '#나의 베스트 그림책', cover: 'covers/33.jpg' },
+
+{ id: 34, title: '나는 강물처럼 말해요', author: '조던 스콧 글, 시드니 스미스 그림, 김지은 역', publisher: '책읽는곰', tag: '#나의 베스트 그림책', cover: 'covers/34.jpg' },
+
+{ id: 35, title: '츠츠츠츠', author: '이지은', publisher: '사계절', tag: '#나의 베스트 그림책', cover: 'covers/35.jpg' },
+
+{ id: 36, title: '메두사 엄마', author: '키티 크라우더', publisher: '논장', tag: '#나의 베스트 그림책', cover: 'covers/36.jpg' },
+
+{ id: 37, title: '틈만 나면', author: '이순옥', publisher: '길벗어린이', tag: '#나의 베스트 그림책', cover: 'covers/37.jpg' },
+
+{ id: 38, title: '사과가 쿵!', author: '다다 히로시', publisher: '보림', tag: '#나의 베스트 그림책', cover: 'covers/38.jpg' },
+
+// #소재가 특별한 그림책
+{ id: 39, title: 'XOX와 OXO', author: '질 바슐레', publisher: '책빛', tag: '#소재가 특별한 그림책', cover: 'covers/39.jpg' },
+
+{ id: 40, title: '표지판이 뿔났다', author: '아사노 마스미 글, 아리타 나오 그림', publisher: '스콜라', tag: '#소재가 특별한 그림책', cover: 'covers/40.jpg' },
+
+{ id: 41, title: '자유의 여신상의 오른발', author: '데이브 에거스 글, 숀 해리스 그림', publisher: '책빛', tag: '#소재가 특별한 그림책', cover: 'covers/41.jpg' },
+
+{ id: 42, title: '과연', author: '사이다', publisher: '반달(킨더랜드)', tag: '#소재가 특별한 그림책', cover: 'covers/42.jpg' },
+
+{ id: 43, title: '핑퐁 클럽', author: '박요셉', publisher: '문학동네', tag: '#소재가 특별한 그림책', cover: 'covers/43.jpg' },
+
+{ id: 44, title: '핑!', author: '아니 카스티요, 박소연 역', publisher: '달리', tag: '#소재가 특별한 그림책', cover: 'covers/44.jpg' },
+
+{ id: 45, title: '뭐라고 불러야 해?', author: '천준형', publisher: '달그림', tag: '#소재가 특별한 그림책', cover: 'covers/45.jpg' },
+
+{ id: 46, title: '누구에게나 비밀은 있습니다', author: '문정희', publisher: '더돌스호텔', tag: '#소재가 특별한 그림책', cover: 'covers/46.jpg' },
+
+{ id: 47, title: '적당한 거리', author: '전소영', publisher: '달그림', tag: '#소재가 특별한 그림책', cover: 'covers/47.jpg' },
+
+{ id: 48, title: '훌라훌라 추추추', author: '카슨 엘리스', publisher: '웅진주니어', tag: '#소재가 특별한 그림책', cover: 'covers/48.jpg' },
+
+{ id: 49, title: '최고의 밥', author: '이은선', publisher: '북극곰', tag: '#소재가 특별한 그림책', cover: 'covers/49.jpg' },
+
+{ id: 50, title: '꽁꽁꽁', author: '윤정주', publisher: '책읽는곰', tag: '#소재가 특별한 그림책', cover: 'covers/50.jpg' },
+
+{ id: 51, title: '고양이의 효능', author: '조오', publisher: '바캉스프로젝트', tag: '#소재가 특별한 그림책' },
+{ id: 52, title: '동그라미', author: '존 클라센, 맥 바넷', publisher: '시공주니어', tag: '#소재가 특별한 그림책', cover: 'covers/52.jpg' },
+
+{ id: 53, title: '꼬마 종지', author: '아사노 마스미 글, 요시무라 메구 그림', publisher: '곰세마리', tag: '#소재가 특별한 그림책', cover: 'covers/53.jpg' },
+
+{ id: 54, title: '초밥이 여행을 갔어요', author: '타나카 타츠야', publisher: '토토북', tag: '#소재가 특별한 그림책', cover: 'covers/54.jpg' },
+
+{ id: 55, title: '지우개', author: '오세나', publisher: '미기재', tag: '#소재가 특별한 그림책', cover: 'covers/55.jpg' },
+
+{ id: 56, title: '나의 그늘', author: '조오', publisher: '웅진주니어', tag: '#소재가 특별한 그림책', cover: 'covers/56.jpg' },
+
+{ id: 57, title: '토마토', author: '이지연', publisher: '미기재', tag: '#소재가 특별한 그림책', cover: 'covers/57.jpg' },
+
+{ id: 58, title: '식혜', author: '천미진', publisher: '미기재', tag: '#소재가 특별한 그림책', cover: 'covers/58.jpg' },
+
+{ id: 59, title: '검은 머리 흰머리', author: '신복남', publisher: '미기재', tag: '#소재가 특별한 그림책', cover: 'covers/59.jpg' },
+
+// #집에 관한 책
+{ id: 60, title: '나의 집', author: '다비드 칼리', publisher: '그림책봄', tag: '#집에 관한 책', cover: 'covers/60.jpg' },
+
+{ id: 61, title: '안녕, 나의 집', author: '안단테', publisher: '우주나무', tag: '#집에 관한 책', cover: 'covers/61.jpg' },
+
+{ id: 62, title: '나의 집, 너의 집, 우리의 집', author: '루카 토르톨리니', publisher: '웅진', tag: '#집에 관한 책', cover: 'covers/62.jpg' },
+
+{ id: 63, title: '우리 집이 작아졌어요', author: '정가용', publisher: '노란상상', tag: '#집에 관한 책', cover: 'covers/63.jpg' },
+
+{ id: 64, title: '커다란 집', author: '박혜선 글, 이수연 그림', publisher: '한솔수북', tag: '#집에 관한 책', cover: 'covers/64.jpg' },
+
+{ id: 65, title: '작은 집에 무무', author: '유자', publisher: '이루리북스', tag: '#집에 관한 책', cover: 'covers/65.jpg' },
+
+{ id: 66, title: '나의 작은 집', author: '김선진', publisher: '길벗어린이', tag: '#집에 관한 책', cover: 'covers/66.jpg' },
+
+{ id: 67, title: '집으로 가는 길', author: '미야코시 아키코, 권남희 역', publisher: '비룡소', tag: '#집에 관한 책', cover: 'covers/67.jpg' },
+
+{ id: 68, title: '딱 알맞은 집', author: '신순재 글, 은미 그림', publisher: '노란상상', tag: '#집에 관한 책', cover: 'covers/68.jpg' },
+
+{ id: 69, title: '해골씨의 새집', author: '홍지혜', publisher: '고래뱃속', tag: '#집에 관한 책', cover: 'covers/69.jpg' },
+
+{ id: 70, title: '세상에서 가장 큰 집', author: '레오 리오니, 김난령 역', publisher: '시공주니어', tag: '#집에 관한 책', cover: 'covers/70.jpg' },
+
+{ id: 71, title: '어떤 집이 좋아?', author: '스즈키 노리타케, 김여진 역', publisher: '노란우산', tag: '#집에 관한 책', cover: 'covers/71.jpg' },
+
+{ id: 72, title: '할아버지의 바닷속 집', author: '히라타 겐야 글, 가토 구니오 그림, 김민호 역', publisher: '바다어린이', tag: '#집에 관한 책', cover: 'covers/72.jpg' },
+
+{ id: 73, title: '그 집 이야기', author: '존 패트릭 루이스 글, 로베르토 인노첸티 그림, 백계문 역', publisher: '미기재', tag: '#집에 관한 책', cover: 'covers/73.jpg' },
+
+{ id: 74, title: '헤엄치는 집', author: '최덕규', publisher: '국민서관', tag: '#집에 관한 책', cover: 'covers/74.jpg' },
+
+{ id: 75, title: '나의 구석', author: '조오', publisher: '웅진주니어', tag: '#집에 관한 책', cover: 'covers/75.jpg' },
+
+{ id: 76, title: '집', author: '린롄언, 이선경 역', publisher: '밝은미래', tag: '#집에 관한 책', cover: 'covers/76.jpg' },
+
+{ id: 77, title: 'Somewhere 집으로', author: '위샤오루, 신순항 역', publisher: '섬드레', tag: '#집에 관한 책', cover: 'covers/77.jpg' },
+
+{ id: 78, title: '작은 집 이야기', author: '버지니아 리 버튼, 홍연미 역', publisher: '시공주니어', tag: '#집에 관한 책', cover: 'covers/78.jpg' },
+
+{ id: 79, title: '비밀의 집 볼리빌리스', author: '막스 뒤코스, 길미향 역', publisher: '국민서관', tag: '#집에 관한 책', cover: 'covers/79.jpg' },
+
+{ id: 80, title: '어떡하지?', author: '앤서니 브라운, 홍연미 역', publisher: '웅진주니어', tag: '#집에 관한 책', cover: 'covers/80.jpg' },
+
+{ id: 81, title: '집 안에 무슨 일이?', author: '카테리나 고렐리크, 김여진 역', publisher: '올리', tag: '#집에 관한 책', cover: 'covers/81.jpg' },
+
+// #죽음에 관한 책
+{ id: 82, title: '식빵 유령', author: '윤지', publisher: '웅진주니어', tag: '#죽음에 관한 책', cover: 'covers/82.jpg' },
+
+{ id: 83, title: '여행 가는 날', author: '서영', publisher: '위즈덤하우스', tag: '#죽음에 관한 책', cover: 'covers/83.jpg' },
+
+{ id: 84, title: '나의 사랑스러운 할머니', author: '모지애', publisher: '북극곰', tag: '#죽음에 관한 책', cover: 'covers/84.jpg' },
+
+{ id: 85, title: '어느 날,', author: '이적 글, 김승연 그림', publisher: '웅진주니어', tag: '#죽음에 관한 책', cover: 'covers/85.jpg' },
+
+{ id: 86, title: '할아버지는 바람 속에 있단다', author: '록산느 마리 갈리에즈 글, 에릭 퓌바레 그림, 박정연 역', publisher: '씨드북', tag: '#죽음에 관한 책', cover: 'covers/86.jpg' },
+
+{ id: 87, title: '세상에서 가장 멋진 장례식', author: '울프 닐손 글, 에바 에릭손 그림, 임정희 역', publisher: '시공주니어', tag: '#죽음에 관한 책', cover: 'covers/87.jpg' },
+
+{ id: 88, title: '슬픔의 모험', author: '곤도 구미코, 신명호 역', publisher: '여유당', tag: '#죽음에 관한 책', cover: 'covers/88.jpg' },
+
+{ id: 89, title: '죽으면 어떻게 돼요?', author: '페르닐라 스탈펠트, 이미옥 역', publisher: '시금치', tag: '#죽음에 관한 책', cover: 'covers/89.jpg' },
+
+{ id: 90, title: '사과나무 위의 죽음', author: '카트린 셰러, 박선주 역', publisher: '푸른날개', tag: '#죽음에 관한 책', cover: 'covers/90.jpg' },
+
+{ id: 91, title: '무릎딱지', author: '샤를로트 문드리크 글, 올리비에 틸레크 그림, 이경혜 역', publisher: '한울림어린이', tag: '#죽음에 관한 책', cover: 'covers/91.jpg' },
+
+{ id: 92, title: '할머니가 남긴 선물', author: '마거릿 와일드 글, 론 브룩스 그림, 최순희 역', publisher: '시공주니어', tag: '#죽음에 관한 책', cover: 'covers/92.jpg' },
+
+{ id: 93, title: '할머니의 팡도르', author: '안나마리아 고치 글, 비올레타 로피즈 그림, 정원정·박서영 역', publisher: '오후의 소묘', tag: '#죽음에 관한 책', cover: 'covers/93.jpg' },
+
+{ id: 94, title: '엄마는 구름같아요', author: '하이거우팡둥 글, 린샤오베이 그림, 허동호 역', publisher: '두마리토끼책', tag: '#죽음에 관한 책', cover: 'covers/94.jpg' },
+
+{ id: 95, title: '안녕, 중력', author: '박광명', publisher: '고래뱃속', tag: '#죽음에 관한 책', cover: 'covers/95.jpg' },
+
+{ id: 96, title: '내가 가장 슬플 때', author: '마이클 로젠 글, 퀸틴 블레이크 그림, 김기택 역', publisher: '비룡소', tag: '#죽음에 관한 책', cover: 'covers/96.jpg' },
+
+{ id: 97, title: '오래 슬퍼하지마', author: '글렌 링트베드 글, 샬로테 파르디 그림, 안미란 역', publisher: '느림보', tag: '#죽음에 관한 책', cover: 'covers/97.jpg' },
+
+{ id: 98, title: '엄마의 스웨터', author: '제이드 퍼킨, 임유진 역', publisher: '곰세마리', tag: '#죽음에 관한 책', cover: 'covers/98.jpg' },
+
+// #색에 관한 책
+{ id: 99, title: '뱀이 색깔을 낳았어요', author: '고다 고시로', publisher: '다빈치기프트', tag: '#색에 관한 책', cover: 'covers/99.jpg' },
+
+{ id: 100, title: '팬티 입은 늑대', author: '윌프리드 루파노 글, 마야나 이토이즈 그림', publisher: '키위북스', tag: '#색에 관한 책', cover: 'covers/100.jpg' },
+
+{ id: 101, title: '빨간 책', author: '고미 타로', publisher: '달리', tag: '#색에 관한 책', cover: 'covers/101.jpg' },
+
+{ id: 102, title: '소피가 화나면, 정말 정말 화나면', author: '몰리 뱅, 박수현 역', publisher: '책읽는곰', tag: '#색에 관한 책', cover: 'covers/102.jpg' },
+
+{ id: 103, title: '솔이의 추석 이야기', author: '이억배', publisher: '길벗어린이', tag: '#색에 관한 책', cover: 'covers/103.jpg' },
+
+{ id: 104, title: '영이의 비닐우산', author: '윤동재 시, 김재홍 그림', publisher: '창비', tag: '#색에 관한 책', cover: 'covers/104.jpg' },
+
+{ id: 105, title: '작은 죽음이 찾아왔어요', author: '키티 크라우더, 이주희 역', publisher: '논장', tag: '#색에 관한 책', cover: 'covers/105.jpg' },
+
+{ id: 106, title: '새벽', author: '유리 슐레비츠, 강무한 역', publisher: '시공주니어', tag: '#색에 관한 책', cover: 'covers/106.jpg' },
+
+{ id: 107, title: 'little blue and little yellow (파랑이와 노랑이)', author: '레오 리오니', publisher: '미기재', tag: '#색에 관한 책', cover: 'covers/107.jpg' },
+
+{ id: 108, title: '색깔 마법사', author: '아놀드 로벨, 이지원 역', publisher: '비룡소', tag: '#색에 관한 책', cover: 'covers/108.jpg' },
+
+{ id: 109, title: '한 조각 두 조각 세 조각', author: '김혜환', publisher: '초방책방', tag: '#색에 관한 책', cover: 'covers/109.jpg' },
+
+{ id: 110, title: 'One(일)', author: '캐드린 오토시, 이향순 역', publisher: '북뱅크', tag: '#색에 관한 책', cover: 'covers/110.jpg' },
+
+{ id: 111, title: '우주지옥', author: '소윤경', publisher: '글로연', tag: '#색에 관한 책', cover: 'covers/111.jpg' },
+
+{ id: 112, title: '까만코다', author: '이루리 글, 엠마누엘레 베르토시 그림', publisher: '북극곰', tag: '#색에 관한 책', cover: 'covers/112.jpg' },
+
+{ id: 113, title: '알록달록 카멜레온', author: '아니타 베이스테르보스, 권미자 역', publisher: '키즈엠', tag: '#색에 관한 책', cover: 'covers/113.jpg' },
+
+{ id: 114, title: '색깔 손님', author: '안트예 담', publisher: '미기재', tag: '#색에 관한 책', cover: 'covers/114.jpg' },
+
+{ id: 115, title: '삶의 모든 색', author: '리사 아이사토', publisher: '미기재', tag: '#색에 관한 책', cover: 'covers/115.jpg' },
+
+{ id: 116, title: '세상은 무슨 색일까요?', author: '밥 길, 민구홍 역', publisher: '브와포레', tag: '#색에 관한 책', cover: 'covers/116.jpg' },
+
+{ id: 117, title: '세상의 많고 많은 파랑', author: '로라 바카로 시거, 김은영 역', publisher: '다산기획', tag: '#색에 관한 책', cover: 'covers/117.jpg' },
+
+{ id: 118, title: '하나의 작은 용서', author: '마르타 바르돌', publisher: '소원나무', tag: '#색에 관한 책', cover: 'covers/118.jpg' },
+
+// #한국적인 그림책
+{ id: 119, title: '새야 새야', author: '조은수 글, 문승연 꾸밈', publisher: '길벗어린이', tag: '#한국적인 그림책', cover: 'covers/119.jpg' },
+
+{ id: 120, title: '호랑이 따라 국악 따라', author: '주연경', publisher: '한솔수북', tag: '#한국적인 그림책', cover: 'covers/120.jpg' },
+
+{ id: 121, title: '반대말 백자', author: '이수지', publisher: '흰토끼프레스·바캉스·디자인 센', tag: '#한국적인 그림책' },
+{ id: 122, title: '개미 요정의 선물', author: '신선미', publisher: '창비', tag: '#한국적인 그림책', cover: 'covers/122.jpg' },
+
+{ id: 123, title: '똥떡', author: '이춘희 글, 박지훈 그림', publisher: '사파리', tag: '#한국적인 그림책', cover: 'covers/123.jpg' },
+
+{ id: 124, title: '꾀꼬리 우는 봄날 애간장만 타누나', author: '이수지', publisher: '바캉스프로젝트', tag: '#한국적인 그림책' },
+{ id: 125, title: '달빛춤', author: '김지연', publisher: '키위북스', tag: '#한국적인 그림책', cover: 'covers/125.jpg' },
+
+{ id: 126, title: '바람을 담은 옷', author: '김현정', publisher: '걸음동무', tag: '#한국적인 그림책', cover: 'covers/126.jpg' },
+
+{ id: 127, title: '벼릇물', author: '이진희', publisher: '고래뱃속', tag: '#한국적인 그림책', cover: 'covers/127.jpg' },
+
+{ id: 128, title: '책', author: '지현경', publisher: '책고래', tag: '#한국적인 그림책', cover: 'covers/128.jpg' },
+
+{ id: 129, title: '책이 된 선비 이덕무', author: '이상희 글, 김세현 그림', publisher: '보림', tag: '#한국적인 그림책', cover: 'covers/129.jpg' },
+
+{ id: 130, title: '달항아리', author: '조영지', publisher: '다림출판사', tag: '#한국적인 그림책', cover: 'covers/130.jpg' },
+
+{ id: 131, title: '민씨댁 불가마전', author: '민병권', publisher: '노란돼지', tag: '#한국적인 그림책', cover: 'covers/131.jpg' },
+
+{ id: 132, title: '임금님 집에 예쁜 옷을 입혀요', author: '무돌', publisher: '노란돼지', tag: '#한국적인 그림책', cover: 'covers/132.jpg' },
+
+{ id: 133, title: '한글을 품은 한옥', author: '김도영', publisher: '키즈엠', tag: '#한국적인 그림책', cover: 'covers/133.jpg' },
+
+{ id: 134, title: '빨간 조끼 여우의 장신구 가게', author: '김미혜 글, 김혜원 그림', publisher: '사계절', tag: '#한국적인 그림책', cover: 'covers/134.jpg' },
+
+// #형태가 독특한 그림책
+{ id: 135, title: '곰곰 걷다', author: '남윤잎', publisher: '문학동네', tag: '#형태가 독특한 그림책', cover: 'covers/135.jpg' },
+
+{ id: 136, title: '그늘 안에서', author: '아드리앵 파를랑주, 신유진 역', publisher: '보림', tag: '#형태가 독특한 그림책', cover: 'covers/136.jpg' },
+
+{ id: 137, title: '노오올라운 카누 대회', author: '마리 도를레앙, 김자연 역', publisher: '노란돼지', tag: '#형태가 독특한 그림책', cover: 'covers/137.jpg' },
+
+{ id: 138, title: '파도의 맛', author: '신정연', publisher: '책고래', tag: '#형태가 독특한 그림책', cover: 'covers/138.jpg' },
+
+{ id: 139, title: '쭉', author: '박주현', publisher: '풀빛', tag: '#형태가 독특한 그림책', cover: 'covers/139.jpg' },
+
+{ id: 140, title: '비에도 지지 않고 (곽수진 그림)', author: '미야자와 겐지 글, 곽수진 그림', publisher: '언제나북스', tag: '#형태가 독특한 그림책', cover: 'covers/140.jpg' },
+
+{ id: 141, title: '비에도 지지 않고 (유노키 사미로 그림)', author: '미야자와 겐지 글, 유노키 사미로 그림', publisher: '여유당', tag: '#형태가 독특한 그림책', cover: 'covers/141.jpg' },
+
+{ id: 142, title: '비에도 지지 않고 (야마무라 코지 그림)', author: '미야자와 겐지 글, 야마무라 코지 그림, 엄혜숙 역', publisher: '그림책공작소', tag: '#형태가 독특한 그림책', cover: 'covers/142.jpg' },
+
+{ id: 143, title: '하얀 개', author: '박현민', publisher: '노란돼지', tag: '#형태가 독특한 그림책', cover: 'covers/143.jpg' },
+
+{ id: 144, title: '여자', author: '박윤정', publisher: '향', tag: '#형태가 독특한 그림책', cover: 'covers/144.jpg' },
+
+{ id: 145, title: '아빠, 달님을 따 주세요.', author: '에릭 칼', publisher: '더큰컴퍼니', tag: '#형태가 독특한 그림책', cover: 'covers/145.jpg' },
+
+{ id: 146, title: 'Ketchup on Your Cornflakes?', author: 'Nick Sharratt', publisher: 'Scholastic', tag: '#형태가 독특한 그림책', cover: 'covers/146.jpg' },
+
+{ id: 147, title: '물이 되는 꿈', author: '루시드 폴 글, 이수지 그림', publisher: '청어람아이', tag: '#형태가 독특한 그림책', cover: 'covers/147.jpg' },
+
+{ id: 148, title: '나', author: '조수경', publisher: '한솔수북', tag: '#형태가 독특한 그림책', cover: 'covers/148.jpg' },
+
+{ id: 149, title: '기묘한 왕복여행 (Round Trip)', author: 'Ann Jonas, 이지현 역', publisher: '아이세움', tag: '#형태가 독특한 그림책', cover: 'covers/149.jpg' },
+
+{ id: 150, title: '이렇게 접어요', author: '이보나 흐미엘레프스카, 이지원 역', publisher: '논장', tag: '#형태가 독특한 그림책', cover: 'covers/150.jpg' },
+
+{ id: 151, title: '그랬구나', author: '치웨이, 조은 역', publisher: '섬드레', tag: '#형태가 독특한 그림책', cover: 'covers/151.jpg' },
+
+{ id: 152, title: '바람은 보이지 않아', author: '안에르보, 김벼리 역', publisher: '한울림어린이', tag: '#형태가 독특한 그림책', cover: 'covers/152.jpg' },
+
+{ id: 153, title: 'PRESS HERE (에르베 튈레의 책놀이)', author: '에르베 튈레, 김효나 역', publisher: '루크북스', tag: '#형태가 독특한 그림책' },
+{ id: 154, title: '봄은 또 오고', author: '아드리앵 파를랑주, 이경혜 역', publisher: '봄볕', tag: '#형태가 독특한 그림책', cover: 'covers/154.jpg' },
+
+{ id: 155, title: 'Fold and Unfold (접으면)', author: '김유정 글, 최덕규 그림', publisher: '윤에디션', tag: '#형태가 독특한 그림책' },
+{ id: 156, title: '줄타기 한판', author: '민하', publisher: '글로연', tag: '#형태가 독특한 그림책', cover: 'covers/156.jpg' },
+
+// #간식을 주제로 한 그림책
+{ id: 157, title: '가래떡', author: '사이다', publisher: '반달(킨더랜드)', tag: '#간식을 주제로 한 그림책', cover: 'covers/157.jpg' },
+
+{ id: 158, title: '고구마구마', author: '사이다', publisher: '반달(킨더랜드)', tag: '#간식을 주제로 한 그림책', cover: 'covers/158.jpg' },
+
+{ id: 159, title: '뻥튀기', author: '고일 글, 권세혁 그림', publisher: '주니어이서원', tag: '#간식을 주제로 한 그림책', cover: 'covers/159.jpg' },
+
+{ id: 160, title: '과일 할아버지', author: '진보라', publisher: '호랑이 꿈', tag: '#간식을 주제로 한 그림책', cover: 'covers/160.jpg' },
+
+{ id: 161, title: '우유가 우리 집에 오기 까지', author: '율리아 뒤르, 윤혜정 역', publisher: '우리학교', tag: '#간식을 주제로 한 그림책', cover: 'covers/161.jpg' },
+
+{ id: 162, title: '도망쳐요, 과자 삼총사!', author: '테리 보더, 노은정 역', publisher: '비룡소', tag: '#간식을 주제로 한 그림책', cover: 'covers/162.jpg' },
+
+{ id: 163, title: '평범한 식빵', author: '종종', publisher: '그린북', tag: '#간식을 주제로 한 그림책', cover: 'covers/163.jpg' },
+
+{ id: 164, title: '팝콘치킨', author: '민이오', publisher: '크레용하우스', tag: '#간식을 주제로 한 그림책', cover: 'covers/164.jpg' },
+
+{ id: 165, title: '소라빵 엉덩이는 어느 쪽?', author: '츠카모토 유지', publisher: '노는날', tag: '#간식을 주제로 한 그림책', cover: 'covers/165.jpg' },
+
+{ id: 166, title: '아이스크림 여행', author: '피터 시스', publisher: '시공주니어', tag: '#간식을 주제로 한 그림책', cover: 'covers/166.jpg' },
+
+{ id: 167, title: '모두를 위한 케이크', author: '다비드 칼리, 마리아 덱', publisher: '창비', tag: '#간식을 주제로 한 그림책', cover: 'covers/167.jpg' },
+
+{ id: 168, title: '산딸기 크림봉봉', author: '에밀리 젠킨스, 소피 블랙콜', publisher: '씨드북', tag: '#간식을 주제로 한 그림책', cover: 'covers/168.jpg' },
+
+{ id: 169, title: '들꽃식혜', author: '백유연', publisher: '웅진주니어', tag: '#간식을 주제로 한 그림책', cover: 'covers/169.jpg' },
+
+{ id: 170, title: '옥춘당', author: '고정순', publisher: '길벗어린이', tag: '#간식을 주제로 한 그림책', cover: 'covers/170.jpg' },
+
+{ id: 171, title: '세계의 빵 도감', author: '오모리 히로코', publisher: '길벗스쿨', tag: '#간식을 주제로 한 그림책', cover: 'covers/171.jpg' },
+
+{ id: 172, title: '토끼 뻥튀기', author: '정해왕', publisher: '길벗어린이', tag: '#간식을 주제로 한 그림책', cover: 'covers/172.jpg' },
+
+{ id: 173, title: '맛있는 초밥 도감', author: '오모리 히로코', publisher: '길벗스쿨', tag: '#간식을 주제로 한 그림책', cover: 'covers/173.jpg' },
+
+{ id: 174, title: '특별 주문 케이크', author: '미기재', publisher: '미기재', tag: '#간식을 주제로 한 그림책', cover: 'covers/174.jpg' },
+
+{ id: 175, title: '자꾸자꾸 초인종이 울리네', author: '팻 허친스', publisher: '보물상자', tag: '#간식을 주제로 한 그림책', cover: 'covers/175.jpg' },
+
+// #탈 것을 주제로 한 그림책
+{ id: 176, title: '마음버스', author: '김유 글, 소복이 그림', publisher: '천개의 바람', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/176.jpg' },
+
+{ id: 177, title: 'School Bus', author: 'Donald Crews', publisher: '미기재', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/177.jpg' },
+
+{ id: 178, title: '버스안', author: '남윤잎', publisher: '시공주니어', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/178.jpg' },
+
+{ id: 179, title: '버스', author: '남윤잎', publisher: '시공주니어', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/179.jpg' },
+
+{ id: 180, title: '첫 차를 타는 사람들', author: '미기재', publisher: '미기재', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/180.jpg' },
+
+{ id: 181, title: '옛날 옛날 기차가 작은 섬에 왔어요', author: '황이원, 박지민 역', publisher: '섬드레', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/181.jpg' },
+
+{ id: 182, title: '야! 우리 기차에서 내려', author: '존 버닝햄', publisher: '비룡소', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/182.jpg' },
+
+{ id: 183, title: '꼬마곰과 작은배', author: '낸시 카펜터', publisher: '웅진주니어', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/183.jpg' },
+
+{ id: 184, title: '출발! 자동차 여행', author: '남윤잎', publisher: '창비', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/184.jpg' },
+
+{ id: 185, title: '비행기 똥', author: '김소희, 남정훈', publisher: '산수야', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/185.jpg' },
+
+{ id: 186, title: '이상한 기차', author: '한아름', publisher: '창비', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/186.jpg' },
+
+{ id: 187, title: '오, 미자!', author: '박숲', publisher: '노란상상', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/187.jpg' },
+
+{ id: 188, title: '나의 자전거', author: '마스다 미리, 히라사와 잇페이', publisher: '이봄', tag: '#탈 것을 주제로 한 그림책', cover: 'covers/188.jpg' },
+
+// #10살에게 소개하는 책 & 그림책 교과서
+{ id: 189, title: '틈만나면', author: '이순옥', publisher: '길벗어린이', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/189.jpg' },
+
+{ id: 190, title: '숲속 나무가 쓰러졌어요', author: '린렌언', publisher: '작은별밭', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/190.jpg' },
+
+{ id: 191, title: '기차를 타요', author: '윌 힐렌브랜드', publisher: '탄탄누리북', tag: '#10살에게 소개하는 책 & 그림책 교과서' },
+{ id: 192, title: '작은조각 페체티노', author: '레오 리오니', publisher: '보림', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/192.jpg' },
+
+{ id: 193, title: '안 내면 진다 가위 바위 보', author: '오모리 히로코', publisher: '북스토리아이', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/193.jpg' },
+
+{ id: 194, title: '펭귄호텔', author: '우시쿠보 료타', publisher: '주니어RHK', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/194.jpg' },
+
+{ id: 195, title: '그림책을 보는 눈', author: '마리아 니콜라예바', publisher: '미기재', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/195.jpg' },
+
+{ id: 196, title: '그림책의 이해 1, 2', author: '현은자 외', publisher: '미기재', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/196.jpg' },
+
+{ id: 197, title: '현대그림책의 이해', author: '데이비드 루이스', publisher: '미기재', tag: '#10살에게 소개하는 책 & 그림책 교과서' },
+{ id: 198, title: '그림으로 글쓰기', author: '유리 슐레비츠', publisher: '미기재', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/198.jpg' },
+
+{ id: 199, title: '그림책쓰기의 모든 것', author: '앤 위트워드 폴', publisher: '미기재', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/199.jpg' },
+
+{ id: 200, title: '그림책테라피가 뭐길래', author: '오카다 다쓰노부', publisher: '미기재', tag: '#10살에게 소개하는 책 & 그림책 교과서', cover: 'covers/200.jpg' }
+
+];
+
+const STORAGE_KEY = 'commuovere_books_v1';
+const state = {
+  books: [],
+  selectedTag: 'ALL',
+  searchField: 'all',
+  searchQuery: '',
+  sortBy: 'default',
+  viewMode: 'grid',
+  modalCoverData: '',
+  deleteConfirmArmed: false
+};
+
+function loadBooks() {
+  const defaults = INITIAL_BOOKS.map(b => ({ ...b, cover: b.cover || '' }));
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const defaultById = new Map(defaults.map(b => [b.id, b]));
+        // 이 브라우저에 저장된 목록이 있어도, 표지가 비어 있으면 기본 표지를 채운다.
+        // 사용자가 직접 올리거나 주소로 넣은 표지는 덮어쓰지 않는다.
+        state.books = parsed.map(book => {
+          if (book.cover) return book;
+          const def = defaultById.get(book.id);
+          return def && def.cover ? { ...book, cover: def.cover } : book;
+        });
+        return;
+      }
+    }
+  } catch (e) {}
+  state.books = defaults;
+}
+
+function saveBooks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.books));
+  } catch (e) {
+    showToast('저장 공간이 부족해 일부 이미지를 줄여 주세요.');
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getTagStyle(tag) {
+  return TAG_STYLES[tag] || { bg: '#F1F5F9', text: '#334155', cover: '#64748B', accent: '#F1F5F9' };
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function getFilteredBooks() {
+  const q = state.searchQuery.trim().toLowerCase();
+  let list = state.books.filter(book => {
+    if (state.selectedTag !== 'ALL' && book.tag !== state.selectedTag) return false;
+    if (!q) return true;
+    const t = (book.title || '').toLowerCase();
+    const a = (book.author || '').toLowerCase();
+    const p = (book.publisher || '').toLowerCase();
+    const g = (book.tag || '').toLowerCase();
+    if (state.searchField === 'title') return t.includes(q);
+    if (state.searchField === 'author') return a.includes(q);
+    if (state.searchField === 'publisher') return p.includes(q);
+    if (state.searchField === 'tag') return g.includes(q);
+    return t.includes(q) || a.includes(q) || p.includes(q) || g.includes(q);
+  });
+  if (state.sortBy === 'title') list = [...list].sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+  else if (state.sortBy === 'author') list = [...list].sort((a, b) => a.author.localeCompare(b.author, 'ko'));
+  else if (state.sortBy === 'publisher') list = [...list].sort((a, b) => (a.publisher || '').localeCompare(b.publisher || '', 'ko'));
+  else if (state.sortBy === 'tag') list = [...list].sort((a, b) => a.tag.localeCompare(b.tag, 'ko'));
+  return list;
+}
+
+function renderTagFilters() {
+  const bar = document.getElementById('tagFilterBar');
+  const counts = {};
+  state.books.forEach(b => { counts[b.tag] = (counts[b.tag] || 0) + 1; });
+  const tags = Object.keys(TAG_STYLES);
+  const allBtn = `<button type="button" data-tag="ALL" class="tag-chip ${state.selectedTag === 'ALL' ? 'active' : ''}">전체 <span style="opacity:.75;margin-left:2px;">${state.books.length}</span></button>`;
+  const tagBtns = tags.map(tag => {
+    const active = state.selectedTag === tag;
+    const style = getTagStyle(tag);
+    const activeStyle = active ? `background-color:${style.cover};color:#fff;border-color:${style.cover};` : '';
+    return `<button type="button" data-tag="${escapeHtml(tag)}" style="${activeStyle}" class="tag-chip ${active ? 'active' : ''}">${escapeHtml(tag)} <span style="opacity:.75;margin-left:2px;">${counts[tag] || 0}</span></button>`;
+  }).join('');
+  bar.innerHTML = allBtn + tagBtns;
+}
+
+function renderCoverMarkup(book, size) {
+  const style = getTagStyle(book.tag);
+  if (book.cover) {
+    return `<img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)} 표지" class="book-cover-img" loading="lazy" decoding="async" />`;
+  }
+  if (size === 'thumb') {
+    return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${style.cover};color:#fff;">${escapeHtml(book.title.slice(0, 2))}</div>`;
+  }
+  return `<div class="book-cover-gen" style="background:linear-gradient(135deg,${style.cover} 0%,${style.text} 100%);">
+    <div class="gen-tag">${escapeHtml(book.tag)}</div>
+    <div class="gen-title">${escapeHtml(book.title)}</div>
+    <div class="gen-author">${escapeHtml(book.author)}</div>
+  </div>`;
+}
+
+function renderBooks() {
+  const filtered = getFilteredBooks();
+  document.getElementById('totalCount').textContent = state.books.length;
+  document.getElementById('filteredCount').textContent = filtered.length;
+  const hasFilter = state.selectedTag !== 'ALL' || state.searchQuery.trim() !== '';
+  document.getElementById('resetFiltersBtn').classList.toggle('show', hasFilter);
+
+  const emptyState = document.getElementById('emptyState');
+  const gridView = document.getElementById('gridView');
+  const tableView = document.getElementById('tableView');
+
+  if (filtered.length === 0) {
+    emptyState.classList.add('show');
+    gridView.style.display = 'none';
+    tableView.classList.remove('show');
+    return;
+  }
+  emptyState.classList.remove('show');
+
+  if (state.viewMode === 'grid') {
+    gridView.style.display = 'grid';
+    tableView.classList.remove('show');
+    gridView.innerHTML = filtered.map(book => {
+      const style = getTagStyle(book.tag);
+      return `<article class="book-card">
+        <button type="button" data-edit-id="${book.id}" class="book-cover-btn">
+          ${renderCoverMarkup(book, 'card')}
+          <span class="edit-pill">표지/수정</span>
+        </button>
+        <div class="book-info">
+          <div>
+            <h3 class="book-title">${escapeHtml(book.title)}</h3>
+            <p class="book-author">${escapeHtml(book.author)}</p>
+            <p class="book-pub">${escapeHtml(book.publisher || '출판사 미기재')}</p>
+          </div>
+          <div>
+            <button type="button" data-filter-tag="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="book-tag-btn">${escapeHtml(book.tag)}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  } else {
+    gridView.style.display = 'none';
+    tableView.classList.add('show');
+    document.getElementById('tableBody').innerHTML = filtered.map(book => {
+      const style = getTagStyle(book.tag);
+      return `<tr>
+        <td><button type="button" data-edit-id="${book.id}" class="thumb-btn" style="margin:0 auto;">${renderCoverMarkup(book, 'thumb')}</button></td>
+        <td style="font-weight:700;">${escapeHtml(book.title)}</td>
+        <td style="color:var(--text-2);">${escapeHtml(book.author)}</td>
+        <td style="color:var(--muted);font-size:12px;">${escapeHtml(book.publisher || '미기재')}</td>
+        <td><button type="button" data-filter-tag="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="book-tag-btn">${escapeHtml(book.tag)}</button></td>
+        <td style="text-align:center;"><button type="button" data-edit-id="${book.id}" class="row-edit-btn">수정</button></td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function updateViewButtons() {
+  document.getElementById('viewGridBtn').classList.toggle('active', state.viewMode === 'grid');
+  document.getElementById('viewTableBtn').classList.toggle('active', state.viewMode === 'table');
+}
+
+function populateTagSelect() {
+  document.getElementById('bookTagInput').innerHTML = Object.keys(TAG_STYLES)
+    .map(tag => `<option value="${escapeHtml(tag)}">${escapeHtml(tag)}</option>`)
+    .join('');
+}
+
+function updateModalCoverPreview(src) {
+  const preview = document.getElementById('modalCoverPreview');
+  const removeBtn = document.getElementById('removeCoverBtn');
+  if (src) {
+    preview.innerHTML = `<img src="${escapeHtml(src)}" alt="표지 미리보기" />`;
+    removeBtn.style.display = 'inline';
+  } else {
+    preview.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+    removeBtn.style.display = 'none';
+  }
+}
+
+function openBookModal(bookId = null) {
+  const modal = document.getElementById('bookModal');
+  const deleteBtn = document.getElementById('deleteBookBtn');
+  state.deleteConfirmArmed = false;
+  deleteBtn.textContent = '삭제';
+  document.getElementById('coverFileInput').value = '';
+
+  if (bookId) {
+    const book = state.books.find(b => b.id === Number(bookId));
+    if (!book) return;
+    document.getElementById('modalTitle').textContent = '그림책 정보 · 표지 수정';
+    document.getElementById('editBookId').value = book.id;
+    document.getElementById('bookTitleInput').value = book.title;
+    document.getElementById('bookAuthorInput').value = book.author;
+    document.getElementById('bookPublisherInput').value = book.publisher === '미기재' ? '' : (book.publisher || '');
+    document.getElementById('bookTagInput').value = book.tag;
+    state.modalCoverData = book.cover || '';
+    document.getElementById('coverUrlInput').value = book.cover && book.cover.startsWith('http') ? book.cover : '';
+    updateModalCoverPreview(state.modalCoverData);
+    deleteBtn.style.display = 'inline-flex';
+  } else {
+    document.getElementById('modalTitle').textContent = '새 그림책 추가';
+    document.getElementById('editBookId').value = '';
+    document.getElementById('bookTitleInput').value = '';
+    document.getElementById('bookAuthorInput').value = '';
+    document.getElementById('bookPublisherInput').value = '';
+    document.getElementById('bookTagInput').value = state.selectedTag !== 'ALL' ? state.selectedTag : Object.keys(TAG_STYLES)[0];
+    state.modalCoverData = '';
+    document.getElementById('coverUrlInput').value = '';
+    updateModalCoverPreview('');
+    deleteBtn.style.display = 'none';
+  }
+  modal.classList.add('show');
+}
+
+function closeBookModal() {
+  document.getElementById('bookModal').classList.remove('show');
+}
+
+function exportCsv() {
+  const books = getFilteredBooks();
+  const headers = ['제목', '작가', '출판사', '#태그된 주제'];
+  const rows = books.map(b => [b.title, b.author, b.publisher || '미기재', b.tag]);
+  const csvContent = '\uFEFF' + [headers, ...rows]
+    .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    .join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Commuovere_그림책목록.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`${books.length}권의 목록을 CSV로 저장했습니다.`);
+}
+
+function resetAllFilters() {
+  state.selectedTag = 'ALL';
+  state.searchQuery = '';
+  state.searchField = 'all';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchField').value = 'all';
+  document.getElementById('clearSearchBtn').classList.remove('show');
+  renderTagFilters();
+  renderBooks();
+}
+
+function compressImageFile(file, cb) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 360;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      cb(canvas.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => cb(ev.target.result);
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadBooks();
+  populateTagSelect();
+  renderTagFilters();
+  updateViewButtons();
+  renderBooks();
+
+  const searchInput = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearSearchBtn');
+  searchInput.addEventListener('input', e => {
+    state.searchQuery = e.target.value;
+    clearBtn.classList.toggle('show', !!state.searchQuery);
+    renderBooks();
+  });
+  clearBtn.addEventListener('click', () => {
+    state.searchQuery = '';
+    searchInput.value = '';
+    clearBtn.classList.remove('show');
+    renderBooks();
+  });
+  document.getElementById('searchField').addEventListener('change', e => { state.searchField = e.target.value; renderBooks(); });
+  document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; renderBooks(); });
+  document.getElementById('viewGridBtn').addEventListener('click', () => { state.viewMode = 'grid'; updateViewButtons(); renderBooks(); });
+  document.getElementById('viewTableBtn').addEventListener('click', () => { state.viewMode = 'table'; updateViewButtons(); renderBooks(); });
+
+  document.getElementById('tagFilterBar').addEventListener('click', e => {
+    const btn = e.target.closest('[data-tag]');
+    if (!btn) return;
+    state.selectedTag = btn.dataset.tag;
+    renderTagFilters();
+    renderBooks();
+  });
+
+  document.addEventListener('click', e => {
+    const editBtn = e.target.closest('[data-edit-id]');
+    if (editBtn) { openBookModal(editBtn.dataset.editId); return; }
+    const tagBtn = e.target.closest('[data-filter-tag]');
+    if (tagBtn) {
+      state.selectedTag = tagBtn.dataset.filterTag;
+      renderTagFilters();
+      renderBooks();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+  document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+  document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+  document.getElementById('openAddModalBtn').addEventListener('click', () => openBookModal(null));
+  document.getElementById('closeModalBtn').addEventListener('click', closeBookModal);
+  document.getElementById('cancelModalBtn').addEventListener('click', closeBookModal);
+  document.getElementById('bookModal').addEventListener('click', e => { if (e.target.id === 'bookModal') closeBookModal(); });
+
+  document.getElementById('coverFileInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    compressImageFile(file, dataUrl => {
+      state.modalCoverData = dataUrl;
+      document.getElementById('coverUrlInput').value = '';
+      updateModalCoverPreview(dataUrl);
+    });
+  });
+  document.getElementById('coverUrlInput').addEventListener('input', e => {
+    state.modalCoverData = e.target.value.trim();
+    updateModalCoverPreview(state.modalCoverData);
+  });
+  document.getElementById('removeCoverBtn').addEventListener('click', () => {
+    state.modalCoverData = '';
+    document.getElementById('coverUrlInput').value = '';
+    document.getElementById('coverFileInput').value = '';
+    updateModalCoverPreview('');
+  });
+
+  document.getElementById('deleteBookBtn').addEventListener('click', () => {
+    const editId = Number(document.getElementById('editBookId').value);
+    if (!editId) return;
+    if (!state.deleteConfirmArmed) {
+      state.deleteConfirmArmed = true;
+      document.getElementById('deleteBookBtn').textContent = '한 번 더 누르면 삭제';
+      return;
+    }
+    state.books = state.books.filter(b => b.id !== editId);
+    saveBooks();
+    renderTagFilters();
+    renderBooks();
+    closeBookModal();
+    showToast('목록에서 삭제했습니다.');
+  });
+
+  document.getElementById('bookForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const editId = document.getElementById('editBookId').value;
+    const title = document.getElementById('bookTitleInput').value.trim();
+    const author = document.getElementById('bookAuthorInput').value.trim();
+    const publisher = document.getElementById('bookPublisherInput').value.trim() || '미기재';
+    const tag = document.getElementById('bookTagInput').value;
+    if (!title || !author) return;
+    if (editId) {
+      const idx = state.books.findIndex(b => b.id === Number(editId));
+      if (idx !== -1) {
+        state.books[idx] = { ...state.books[idx], title, author, publisher, tag, cover: state.modalCoverData };
+      }
+      showToast('그림책 정보가 수정되었습니다.');
+    } else {
+      const nextId = state.books.reduce((max, b) => Math.max(max, b.id), 0) + 1;
+      state.books.unshift({ id: nextId, title, author, publisher, tag, cover: state.modalCoverData });
+      showToast('새 그림책이 목록에 추가되었습니다.');
+    }
+    saveBooks();
+    renderTagFilters();
+    renderBooks();
+    closeBookModal();
+  });
+});
+</script>
+</body>
+</html>
