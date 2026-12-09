@@ -250,28 +250,57 @@
     font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* Table View */
-  .table-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm);
+  /* Compact List View (기본 보기) */
+  .list-view {
     display: none;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm);
   }
-  .table-card.show { display: block; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; text-align: left; min-width: 580px; }
-  th {
-    padding: 11px 12px; font-size: 11.5px; font-weight: 600; color: var(--muted);
-    background: var(--surface-2); border-bottom: 1px solid var(--border);
+  .list-view.show { display: block; }
+  .book-row {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center; gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
   }
-  td { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  .thumb-btn {
-    width: 38px; height: 50px; border-radius: 6px; overflow: hidden;
-    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; color: #fff;
+  .book-row:last-child { border-bottom: none; }
+  .row-cover {
+    width: 46px; height: 62px; padding: 0; flex-shrink: 0;
+    border-radius: 5px; overflow: hidden; display: block;
+    background: var(--surface-2); border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(28, 25, 23, 0.14);
+  }
+  .row-cover .book-cover-img { width: 100%; height: 100%; object-fit: cover; }
+  .row-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row-title {
+    margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3;
+    letter-spacing: -0.015em; color: var(--text); overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .row-sub {
+    margin: 0; font-size: 11.5px; line-height: 1.35; color: var(--text-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .row-tagline { display: flex; align-items: center; gap: 6px; margin-top: 2px; min-width: 0; }
+  .row-tag {
+    display: inline-block; max-width: 100%; padding: 2px 7px; border-radius: 5px;
+    font-size: 10.5px; font-weight: 600; line-height: 1.5;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .row-edit-btn {
-    padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 600;
-    border: 1px solid var(--border); color: var(--text-2);
+    flex-shrink: 0; align-self: center; padding: 5px 9px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .row-edit-btn:hover { color: var(--text); border-color: var(--muted); }
+  @media (min-width: 720px) {
+    .list-view.show { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .book-row { padding: 10px 14px; }
+    .book-row:nth-child(odd) { border-right: 1px solid var(--border); }
+    .book-row:nth-last-child(1),
+    .book-row:nth-last-child(2):nth-child(odd) { border-bottom: none; }
   }
 
   /* Empty */
@@ -404,8 +433,8 @@
           <option value="tag">주제 태그순</option>
         </select>
         <div class="view-toggle">
-          <button id="viewGridBtn" type="button" class="view-btn active">카드</button>
-          <button id="viewTableBtn" type="button" class="view-btn">목록</button>
+          <button id="viewListBtn" type="button" class="view-btn active">목록</button>
+          <button id="viewGridBtn" type="button" class="view-btn">카드</button>
         </div>
       </div>
     </div>
@@ -428,23 +457,7 @@
 
   <section id="gridView" class="grid-view"></section>
 
-  <section id="tableView" class="table-card">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th style="width:62px;text-align:center;">표지</th>
-            <th>제목</th>
-            <th>작가</th>
-            <th>출판사</th>
-            <th>#태그된 주제</th>
-            <th style="width:70px;text-align:center;">관리</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-  </section>
+  <section id="listView" class="list-view show"></section>
 </main>
 
 <footer class="site-foot">
@@ -941,7 +954,7 @@ const state = {
   searchField: 'all',
   searchQuery: '',
   sortBy: 'default',
-  viewMode: 'grid',
+  viewMode: 'list',
   modalCoverData: '',
   deleteConfirmArmed: false
 };
@@ -1058,19 +1071,19 @@ function renderBooks() {
 
   const emptyState = document.getElementById('emptyState');
   const gridView = document.getElementById('gridView');
-  const tableView = document.getElementById('tableView');
+  const listView = document.getElementById('listView');
 
   if (filtered.length === 0) {
     emptyState.classList.add('show');
     gridView.style.display = 'none';
-    tableView.classList.remove('show');
+    listView.classList.remove('show');
     return;
   }
   emptyState.classList.remove('show');
 
   if (state.viewMode === 'grid') {
     gridView.style.display = 'grid';
-    tableView.classList.remove('show');
+    listView.classList.remove('show');
     gridView.innerHTML = filtered.map(book => {
       const style = getTagStyle(book.tag);
       return `<article class="book-card">
@@ -1092,24 +1105,28 @@ function renderBooks() {
     }).join('');
   } else {
     gridView.style.display = 'none';
-    tableView.classList.add('show');
-    document.getElementById('tableBody').innerHTML = filtered.map(book => {
+    listView.classList.add('show');
+    listView.innerHTML = filtered.map(book => {
       const style = getTagStyle(book.tag);
-      return `<tr>
-        <td><button type="button" data-edit-id="${book.id}" class="thumb-btn" style="margin:0 auto;">${renderCoverMarkup(book, 'thumb')}</button></td>
-        <td style="font-weight:700;">${escapeHtml(book.title)}</td>
-        <td style="color:var(--text-2);">${escapeHtml(book.author)}</td>
-        <td style="color:var(--muted);font-size:12px;">${escapeHtml(book.publisher || '미기재')}</td>
-        <td><button type="button" data-filter-tag="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="book-tag-btn">${escapeHtml(book.tag)}</button></td>
-        <td style="text-align:center;"><button type="button" data-edit-id="${book.id}" class="row-edit-btn">수정</button></td>
-      </tr>`;
+      const publisher = book.publisher && book.publisher !== '미기재' ? ` · ${escapeHtml(book.publisher)}` : '';
+      return `<article class="book-row">
+        <button type="button" data-edit-id="${book.id}" class="row-cover" aria-label="${escapeHtml(book.title)} 표지·정보 수정">${renderCoverMarkup(book, 'thumb')}</button>
+        <div class="row-main">
+          <h3 class="row-title">${escapeHtml(book.title)}</h3>
+          <p class="row-sub">${escapeHtml(book.author)}${publisher}</p>
+          <div class="row-tagline">
+            <button type="button" data-filter-tag="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="row-tag">${escapeHtml(book.tag)}</button>
+          </div>
+        </div>
+        <button type="button" data-edit-id="${book.id}" class="row-edit-btn">수정</button>
+      </article>`;
     }).join('');
   }
 }
 
 function updateViewButtons() {
+  document.getElementById('viewListBtn').classList.toggle('active', state.viewMode === 'list');
   document.getElementById('viewGridBtn').classList.toggle('active', state.viewMode === 'grid');
-  document.getElementById('viewTableBtn').classList.toggle('active', state.viewMode === 'table');
 }
 
 function populateTagSelect() {
@@ -1241,8 +1258,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('searchField').addEventListener('change', e => { state.searchField = e.target.value; renderBooks(); });
   document.getElementById('sortSelect').addEventListener('change', e => { state.sortBy = e.target.value; renderBooks(); });
+  document.getElementById('viewListBtn').addEventListener('click', () => { state.viewMode = 'list'; updateViewButtons(); renderBooks(); });
   document.getElementById('viewGridBtn').addEventListener('click', () => { state.viewMode = 'grid'; updateViewButtons(); renderBooks(); });
-  document.getElementById('viewTableBtn').addEventListener('click', () => { state.viewMode = 'table'; updateViewButtons(); renderBooks(); });
 
   document.getElementById('tagFilterBar').addEventListener('click', e => {
     const btn = e.target.closest('[data-tag]');
