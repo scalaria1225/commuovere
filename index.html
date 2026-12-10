@@ -1529,7 +1529,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ------------------------- 눈 내리는 효과 (화면 전체) ------------------------- */
 /* 가족 대시보드(scalaria1225/family-dashboard)의 눈 효과를 바탕으로, 흰 바탕에서도 눈이
    보이도록 눈송이를 연한 아이스블루·회백으로 그리고 가장자리를 조금 진하게 했습니다.
-   - 지름 1.4~6.0px · 투명도 0.3~0.85 · 초당 8~32px — 먼 눈과 가까운 눈을 섞어 깊이를 줍니다
+   - 지름 1.6~6.2px · 투명도 0.50~0.93 · 초당 8~32px — 먼 눈과 가까운 눈을 섞어 깊이를 줍니다
    - 캔버스는 화면에 고정된 한 장이고 pointer-events:none 이라 목록 읽기·터치를 가로막지 않습니다
    - 48px 스프라이트를 복사만 해 그려서 프레임 비용이 작습니다(모바일 배터리 고려)
    - 흐린 탭에서는 멈추고, prefers-reduced-motion 이면 아예 그리지 않습니다 */
@@ -1551,31 +1551,31 @@ document.addEventListener('DOMContentLoaded', () => {
     var sctx = sprite.getContext('2d');
     var grad = sctx.createRadialGradient(c, c, 0, c, c, c);
     grad.addColorStop(0, 'rgba(255,255,255,0.98)');
-    grad.addColorStop(0.40, 'rgba(232,243,251,0.95)');
-    grad.addColorStop(0.70, 'rgba(178,205,226,0.62)');
-    grad.addColorStop(0.88, 'rgba(160,190,214,0.30)');
-    grad.addColorStop(1, 'rgba(158,188,212,0)');
+    grad.addColorStop(0.38, 'rgba(219,236,249,0.96)');
+    grad.addColorStop(0.66, 'rgba(163,196,222,0.80)');
+    grad.addColorStop(0.86, 'rgba(140,175,204,0.46)');
+    grad.addColorStop(1, 'rgba(140,175,204,0)');
     sctx.fillStyle = grad;
     sctx.beginPath(); sctx.arc(c, c, c, 0, Math.PI * 2); sctx.fill();
     /* 밝은 바탕에서 윤곽이 보이도록 아주 얇은 아이스블루 테두리 */
-    sctx.strokeStyle = 'rgba(142,174,200,0.42)';
-    sctx.lineWidth = 1.1;
-    sctx.beginPath(); sctx.arc(c, c, c - 2.2, 0, Math.PI * 2); sctx.stroke();
+    sctx.strokeStyle = 'rgba(118,154,185,0.55)';
+    sctx.lineWidth = 1.6;
+    sctx.beginPath(); sctx.arc(c, c, c - 2.4, 0, Math.PI * 2); sctx.stroke();
 
     function targetCount() {
       var w = window.innerWidth || 390;
-      if (w >= 1024) return 200;
-      if (w >= 700) return 155;
-      return 110;
+      if (w >= 1024) return 210;
+      if (w >= 700) return 170;
+      return 125;
     }
     function makeFlake(anywhere) {
       var near = Math.random() < 0.18;
-      var size = near ? (3.4 + Math.random() * 2.6) : (1.4 + Math.random() * 1.5);
+      var size = near ? (3.6 + Math.random() * 2.6) : (1.6 + Math.random() * 1.6);
       return {
         x: Math.random() * (W || window.innerWidth),
         y: anywhere ? Math.random() * (H || window.innerHeight) : -4 - Math.random() * 12,
         r: size / 2,
-        a: (near ? 0.42 : 0.50) + Math.random() * 0.36,
+        a: (near ? 0.55 : 0.50) + Math.random() * 0.38,
         vy: (near ? 16 : 8) + Math.random() * (near ? 16 : 13),
         sway: 4 + Math.random() * 13,
         phase: Math.random() * Math.PI * 2,
