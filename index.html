@@ -77,6 +77,7 @@
     border-bottom: 1px solid var(--border);
   }
   .header-inner {
+    position: relative; /* 좁은 화면에서 트리를 헤더 오른쪽 빈 공간에 겹쳐 놓기 위한 기준 */
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -129,8 +130,8 @@
 
   /* ---------- 겨울 트리 장식 (상단 오른쪽, 터치 방해 없음) ----------
      가족 대시보드(scalaria1225/family-dashboard)의 트리 그림과 전구 반짝임을 그대로 가져와
-     상단 줄 높이에 맞게 작게 줄였습니다. 전구 위치(%)는 원본 이미지(496×880)에서 뽑은 값이라
-     크기가 바뀌어도 그림 위 제자리에 놓입니다. */
+     헤더 높이에 맞춰 세웠습니다. 전구 위치(%)는 원본 그림에서 뽑은 값이라 크기가 바뀌어도
+     그림 위 제자리에 놓입니다. */
   .header-tree {
     position: relative; flex: 0 0 auto; margin-left: auto; align-self: flex-start;
     width: 30px; margin-top: -5px; /* 트리 높이만큼 위로 올려 아래 버튼 줄이 밀리지 않게 */
@@ -173,6 +174,24 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .tree-light { animation: none !important; opacity: 0.5; }
+  }
+  /* 좁은 화면(휴대폰): 두 줄로 쌓이는 헤더의 오른쪽 빈 자리(버튼 줄 오른쪽 ~ 화면 오른쪽 여백)를
+     헤더 높이만큼 채웁니다. 기준 위치를 잡아 두어 제목 줄·버튼 줄 레이아웃은 전혀 밀리지 않습니다.
+     버튼 세 개 폭은 12px 글자에서 약 317px로 거의 고정이라, 남는 폭(100vw - 340px)만큼 트리 폭을 잡고
+     아주 좁은 화면에서는 자연스럽게 줄어듭니다. */
+  @media (max-width: 570px) {
+    .header-tree {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      margin: 0;
+      width: clamp(24px, calc(100vw - 340px), 52px);
+    }
+  }
+  /* 320~344px처럼 버튼 글자가 작아지는 화면 */
+  @media (max-width: 344px) {
+    .header-tree { right: 3px; width: clamp(22px, calc(100vw - 296px), 44px); }
   }
   /* 넓은 화면에서는 버튼 오른쪽 맨 끝에 세워 둡니다 */
   @media (min-width: 720px) {
