@@ -152,15 +152,15 @@
   @media (prefers-reduced-motion: reduce) {
     .header-santa { animation: none; }
   }
-  /* 좁은 화면(휴대폰): 두 줄로 쌓이는 헤더의 오른쪽 빈 자리에 걸어 둡니다.
-     버튼 세 개 폭은 거의 고정이라 남는 폭만큼만 차지해 제목·버튼과 겹치지 않습니다. */
+  /* 좁은 화면(휴대폰): 두 줄로 쌓이는 헤더에서 오른쪽 빈 자리에 걸어 둡니다.
+     산타는 버튼 줄 위쪽(제목 줄 높이)에만 걸리도록 폭을 잡아 제목·버튼과 겹치지 않습니다. */
   @media (max-width: 570px) {
-    .header-santa { right: 2px; width: clamp(34px, calc(100vw - 320px), 54px); }
+    .header-santa { right: 2px; width: clamp(34px, calc(100vw - 344px), 46px); }
+    .santa-string { height: 14px; }
   }
   /* 320~344px처럼 버튼 글자가 작아지는 화면 */
   @media (max-width: 344px) {
-    .header-santa { right: 2px; width: clamp(26px, calc(100vw - 302px), 40px); }
-    .santa-string { height: 14px; }
+    .header-santa { width: 30px; }
   }
   /* 넓은 화면에서는 버튼 오른쪽 맨 끝에 걸어 둡니다 */
   @media (min-width: 720px) {
