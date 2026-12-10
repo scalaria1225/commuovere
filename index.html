@@ -1073,7 +1073,8 @@ function renderTagFilters() {
 function renderCoverMarkup(book, size) {
   const style = getTagStyle(book.tag);
   if (book.cover) {
-    return `<img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)} 표지" class="book-cover-img" loading="lazy" decoding="async" />`;
+    // 표지 파일을 못 불러오면(예: 앱 화면에 함께 실리지 않은 경우) 깨진 이미지 대신 색 표지로 대신한다.
+    return `<img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)} 표지" class="book-cover-img" data-fb="${escapeHtml(book.title.slice(0, 2))}" data-fb-color="${escapeHtml(style.cover)}" />`;
   }
   if (size === 'thumb') {
     return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${style.cover};color:#fff;">${escapeHtml(book.title.slice(0, 2))}</div>`;
@@ -1258,6 +1259,16 @@ function compressImageFile(file, cb) {
   };
   reader.readAsDataURL(file);
 }
+
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!img || img.tagName !== 'IMG' || !img.dataset.fb) return;
+  const box = document.createElement('div');
+  box.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;';
+  box.style.background = img.dataset.fbColor || 'var(--surface-2)';
+  box.textContent = img.dataset.fb;
+  img.replaceWith(box);
+}, true);
 
 document.addEventListener('DOMContentLoaded', () => {
   loadBooks();
