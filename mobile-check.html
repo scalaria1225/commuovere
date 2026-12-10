@@ -15,7 +15,7 @@
 <body>
 <div class="wrap">
   <div class="label" id="label">390 × 844</div>
-  <iframe id="frame" src="./?v=check2" width="390" height="844" title="모바일 확인"></iframe>
+  <iframe id="frame" src="./?v=check3" width="390" height="844" title="모바일 확인"></iframe>
 </div>
 <script>
   function hold(state) {
@@ -27,10 +27,10 @@
     var css = '';
     if (state === 'top') {
       css = '.header-santa{animation:none!important;transform:rotate(-1.6deg)!important}'
-          + '.santa-string{animation:none!important;height:10px!important}';
+          + '.santa-string{animation:none!important;height:14px!important}';
     } else if (state === 'bottom') {
       css = '.header-santa{animation:none!important;transform:rotate(1.9deg)!important}'
-          + '.santa-string{animation:none!important;height:34px!important}';
+          + '.santa-string{animation:none!important;height:38px!important}';
     }
     st.textContent = css;
     document.getElementById('label').textContent = '390 × 844 · ' + (state || '애니메이션');
