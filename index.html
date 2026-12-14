@@ -421,8 +421,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   .spine::after {
-    content: ''; position: absolute; left: 22%; right: 22%; bottom: 3px;
-    height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.42);
+    content: ''; position: absolute; left: 20%; right: 20%; bottom: 3px;
+    height: 1.5px; border-radius: 1px; background: rgba(255, 255, 255, 0.3);
   }
   .spine:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   @media (hover: hover) and (pointer: fine) {
@@ -1324,8 +1324,8 @@ function hexToHsl(hex) {
 function spineColor(book, seed) {
   const base = hexToHsl(getTagStyle(book.tag).cover);
   const h = Math.round((base[0] + ((seed % 30) - 15) + 360) % 360);
-  const s = Math.round(Math.min(62, Math.max(26, base[1] * 0.82)));
-  const l = Math.round(36 + (seed % 6) * 3); // 36~51%
+  const s = Math.round(Math.min(52, Math.max(22, base[1] * 0.72)));
+  const l = Math.round(34 + (seed % 6) * 3); // 34~49%
   return `hsl(${h} ${s}% ${l}%)`;
 }
 
@@ -1358,9 +1358,12 @@ function renderShelf(books) {
   rowsEl.innerHTML = html;
 }
 
+let coverOpenedAt = 0;
+
 function openCoverPreview(bookId) {
   const book = state.books.find(b => b.id === Number(bookId));
   if (!book) return;
+  coverOpenedAt = Date.now();
   const style = getTagStyle(book.tag);
   document.getElementById('coverPopImgWrap').innerHTML = renderCoverMarkup(book, 'card');
   const tagEl = document.getElementById('coverPopTag');
@@ -1718,6 +1721,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('coverPopCloseBtn').addEventListener('click', closeCoverPreview);
   document.getElementById('coverPopDismissBtn').addEventListener('click', closeCoverPreview);
   document.getElementById('coverPopModal').addEventListener('click', e => {
+    // 꾹 누른 손가락이 떼지면서 생기는 클릭이 배경에 닿아 바로 닫히지 않도록 잠시 무시
+    if (Date.now() - coverOpenedAt < 500) return;
     if (e.target.id === 'coverPopModal') closeCoverPreview();
   });
   document.addEventListener('keydown', e => {
