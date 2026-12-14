@@ -332,49 +332,142 @@
   .list-view.show { display: block; }
   .book-row {
     display: grid;
-    grid-template-columns: 46px minmax(0, 1fr) auto;
-    align-items: center; gap: 10px;
-    padding: 10px 12px;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    align-items: center; gap: 9px;
+    padding: 7px 10px;
     border-bottom: 1px solid var(--border);
     min-width: 0;
   }
   .book-row:last-child { border-bottom: none; }
   .row-cover {
-    width: 46px; height: 62px; padding: 0; flex-shrink: 0;
-    border-radius: 5px; overflow: hidden; display: block;
+    width: 40px; height: 54px; padding: 0; flex-shrink: 0;
+    border-radius: 4px; overflow: hidden; display: block;
     background: var(--surface-2); border: 1px solid var(--border);
     box-shadow: 0 1px 3px rgba(28, 25, 23, 0.14);
   }
   .row-cover .book-cover-img { width: 100%; height: 100%; object-fit: cover; }
-  .row-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row-main { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .row-title {
-    margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3;
+    margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.25;
     letter-spacing: -0.015em; color: var(--text); overflow-wrap: anywhere;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
+  /* 태그를 작가·출판사와 같은 줄 오른쪽에 붙여 두 줄짜리 행으로 */
+  .row-meta { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .row-sub {
-    margin: 0; font-size: 11.5px; line-height: 1.35; color: var(--text-2);
+    margin: 0; flex: 1 1 auto; min-width: 0;
+    font-size: 11px; line-height: 1.3; color: var(--text-2);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .row-tagline { display: flex; align-items: center; gap: 6px; margin-top: 2px; min-width: 0; }
   .row-tag {
-    display: inline-block; max-width: 100%; padding: 2px 7px; border-radius: 5px;
-    font-size: 10.5px; font-weight: 600; line-height: 1.5;
+    flex: 0 0 auto; display: inline-block; max-width: 52%; padding: 1px 6px; border-radius: 5px;
+    font-size: 10px; font-weight: 600; line-height: 1.55;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .row-edit-btn {
-    flex-shrink: 0; align-self: center; padding: 5px 9px; border-radius: 7px;
+    flex-shrink: 0; align-self: center; padding: 4px 7px; border-radius: 6px;
     border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-    font-size: 11px; font-weight: 600; white-space: nowrap;
+    font-size: 10.5px; font-weight: 600; white-space: nowrap;
   }
   .row-edit-btn:hover { color: var(--text); border-color: var(--muted); }
   @media (min-width: 720px) {
     .list-view.show { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .book-row { padding: 10px 14px; }
+    .book-row { padding: 8px 14px; }
     .book-row:nth-child(odd) { border-right: 1px solid var(--border); }
     .book-row:nth-last-child(1),
     .book-row:nth-last-child(2):nth-child(odd) { border-bottom: none; }
   }
+
+  /* ---------- 책등 책장 (검색 영역과 목록 사이) ---------- */
+  .shelf-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 7px 11px 9px;
+    box-shadow: var(--shadow-sm);
+    --shelf-board: #3B3026;
+    --shelf-board-light: rgba(255, 255, 255, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    .shelf-card { --shelf-board: #7A6650; --shelf-board-light: rgba(255, 255, 255, 0.12); }
+  }
+  .shelf-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin: 0 1px 5px;
+  }
+  .shelf-title { font-size: 11px; font-weight: 700; color: var(--text-2); letter-spacing: -0.01em; }
+  .shelf-title span { font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .shelf-hint { font-size: 10px; color: var(--muted); white-space: nowrap; }
+  .shelf-rows { display: flex; flex-direction: column; gap: 6px; }
+  .shelf-row {
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    gap: 0.5px; height: 45px; padding: 0 1px 1px;
+    border-bottom: 2px solid var(--shelf-board);
+    box-shadow: inset 0 -1px 0 var(--shelf-board-light), 0 4px 6px -4px rgba(28, 25, 23, 0.4);
+  }
+  .spine {
+    flex: 0 1 0;
+    position: relative;
+    min-width: 2px;
+    max-width: var(--spine-max, 18px);
+    height: var(--spine-h, 40px);
+    padding: 0; border: none; border-radius: 1.5px 1.5px 0 0;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(0, 0, 0, 0.06) 62%, rgba(0, 0, 0, 0.16) 100%);
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.12);
+    transition: transform 0.12s ease, filter 0.12s ease;
+    cursor: pointer;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .spine::after {
+    content: ''; position: absolute; left: 22%; right: 22%; bottom: 3px;
+    height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.42);
+  }
+  .spine:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  @media (hover: hover) and (pointer: fine) {
+    .spine:hover { transform: translateY(-4px); filter: brightness(1.12); z-index: 2; }
+  }
+  .spine.pressing { transform: translateY(-2px); filter: brightness(1.08); }
+  /* 책등을 꾹 눌렀을 때 표지 팝업 */
+  .cover-pop-backdrop {
+    display: none; position: fixed; inset: 0; z-index: 70;
+    background: rgba(0, 0, 0, 0.55); padding: 18px;
+    align-items: center; justify-content: center;
+  }
+  .cover-pop-backdrop.show { display: flex; }
+  .cover-pop-card {
+    position: relative; width: 100%; max-width: 330px; max-height: 90vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px 16px 14px; text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+  .cover-pop-close {
+    position: absolute; top: 8px; right: 8px; width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; color: var(--muted);
+  }
+  .cover-pop-imgwrap {
+    width: 62%; max-width: 208px; margin: 4px auto 12px; aspect-ratio: 3 / 4;
+    border-radius: 10px; overflow: hidden; background: var(--surface-2);
+    box-shadow: inset 6px 0 12px -5px rgba(0, 0, 0, 0.28), 0 8px 18px -7px rgba(28, 25, 23, 0.4);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cover-pop-imgwrap .book-cover-img { width: 100%; height: 100%; object-fit: contain; }
+  .cover-pop-tag {
+    display: inline-block; max-width: 100%; padding: 2px 8px; border-radius: 6px;
+    font-size: 10.5px; font-weight: 600; margin: 0 0 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cover-pop-title {
+    margin: 0 0 5px; font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 16.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .cover-pop-author { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.4; overflow-wrap: anywhere; }
+  .cover-pop-pub { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  .cover-pop-actions { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+  .cover-pop-actions .btn { padding: 7px 12px; font-size: 12px; }
 
   /* Empty */
   .empty-state {
@@ -525,6 +618,14 @@
     <div class="tag-bar" id="tagFilterBar"></div>
   </section>
 
+  <section id="shelfCard" class="shelf-card" aria-label="책등 책장">
+    <div class="shelf-head">
+      <span class="shelf-title">책등 책장<span id="shelfCount">0권</span></span>
+      <span class="shelf-hint">책등을 꾹 누르면 표지</span>
+    </div>
+    <div id="shelfRows" class="shelf-rows"></div>
+  </section>
+
   <div class="meta-bar">
     <span class="meta-count">총 <span id="totalCount">0</span>권 중 <strong id="filteredCount">0</strong>권 표시 중</span>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -601,6 +702,23 @@
         </div>
       </div>
     </form>
+  </div>
+</div>
+
+<div id="coverPopModal" class="cover-pop-backdrop">
+  <div class="cover-pop-card" role="dialog" aria-modal="true" aria-labelledby="coverPopTitle">
+    <button id="coverPopCloseBtn" type="button" class="cover-pop-close" aria-label="닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="coverPopImgWrap" class="cover-pop-imgwrap"></div>
+    <span id="coverPopTag" class="cover-pop-tag"></span>
+    <h2 id="coverPopTitle" class="cover-pop-title"></h2>
+    <p id="coverPopAuthor" class="cover-pop-author"></p>
+    <p id="coverPopPub" class="cover-pop-pub"></p>
+    <div class="cover-pop-actions">
+      <button id="coverPopEditBtn" type="button" class="btn btn-primary">정보·표지 수정</button>
+      <button id="coverPopDismissBtn" type="button" class="btn">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -1168,12 +1286,108 @@ function renderCoverMarkup(book, size) {
   </div>`;
 }
 
+/* ---------- 책등 책장 ----------
+   검색·정렬·태그 칩 아래에 그림책을 책등만 꽂아 둔 선반으로 보여 줍니다.
+   390px 휴대폰에서는 208권이 3줄, 넓은 화면에서는 2줄에 들어가도록
+   줄 수를 나눠 균등 배분하고, 책등은 flex-grow로 남는 폭을 나눠가집니다. */
+function hashNum(str) {
+  let h = 0;
+  const s = String(str);
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return Math.abs(h) || 7;
+}
+
+function hexToHsl(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return [30, 45, 55];
+  const num = parseInt(m[1], 16);
+  const r = ((num >> 16) & 255) / 255;
+  const g = ((num >> 8) & 255) / 255;
+  const b = (num & 255) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const d = max - min;
+  let h = 0;
+  let s = 0;
+  if (d) {
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return [h, s * 100, l * 100];
+}
+
+// 책등 색 — 책의 주제 태그 색을 바탕으로 책마다 조금씩 다른 색조·밝기를 준다.
+function spineColor(book, seed) {
+  const base = hexToHsl(getTagStyle(book.tag).cover);
+  const h = Math.round((base[0] + ((seed % 30) - 15) + 360) % 360);
+  const s = Math.round(Math.min(62, Math.max(26, base[1] * 0.82)));
+  const l = Math.round(36 + (seed % 6) * 3); // 36~51%
+  return `hsl(${h} ${s}% ${l}%)`;
+}
+
+function renderShelf(books) {
+  const card = document.getElementById('shelfCard');
+  const rowsEl = document.getElementById('shelfRows');
+  if (!card || !rowsEl) return;
+  if (!books.length) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  document.getElementById('shelfCount').textContent = `${books.length}권`;
+
+  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+  const maxRows = viewportWidth >= 720 ? 2 : 3;
+  const rows = Math.max(1, Math.min(maxRows, Math.ceil(books.length / 5)));
+  const perRow = Math.ceil(books.length / rows);
+  const innerWidth = rowsEl.clientWidth || viewportWidth - 52;
+
+  let html = '';
+  for (let r = 0; r < rows; r++) {
+    const slice = books.slice(r * perRow, (r + 1) * perRow);
+    if (!slice.length) break;
+    const spineMax = Math.round(Math.min(26, Math.max(6, (innerWidth * 1.45) / slice.length)));
+    html += `<div class="shelf-row" style="--spine-max:${spineMax}px;">` + slice.map(book => {
+      const seed = hashNum(book.id + '|' + book.title);
+      const height = 29 + (seed % 12); // 29~40px
+      const grow = 0.8 + ((seed >> 5) % 40) / 100; // 0.80~1.19
+      return `<button type="button" class="spine" data-spine-id="${book.id}" title="${escapeHtml(book.title)}" aria-label="${escapeHtml(book.title)} 표지 보기" style="--spine-h:${height}px;flex-grow:${grow.toFixed(2)};background-color:${spineColor(book, seed)};"></button>`;
+    }).join('') + '</div>';
+  }
+  rowsEl.innerHTML = html;
+}
+
+function openCoverPreview(bookId) {
+  const book = state.books.find(b => b.id === Number(bookId));
+  if (!book) return;
+  const style = getTagStyle(book.tag);
+  document.getElementById('coverPopImgWrap').innerHTML = renderCoverMarkup(book, 'card');
+  const tagEl = document.getElementById('coverPopTag');
+  tagEl.textContent = book.tag;
+  tagEl.style.background = style.bg;
+  tagEl.style.color = style.text;
+  document.getElementById('coverPopTitle').textContent = book.title;
+  document.getElementById('coverPopAuthor').textContent = book.author;
+  document.getElementById('coverPopPub').textContent = book.publisher && book.publisher !== '미기재' ? book.publisher : '출판사 미기재';
+  document.getElementById('coverPopEditBtn').dataset.editId = book.id;
+  const modal = document.getElementById('coverPopModal');
+  modal.dataset.bookId = String(book.id);
+  modal.classList.add('show');
+}
+
+function closeCoverPreview() {
+  const modal = document.getElementById('coverPopModal');
+  if (modal) modal.classList.remove('show');
+}
+
 function renderBooks() {
   const filtered = getFilteredBooks();
   document.getElementById('totalCount').textContent = state.books.length;
   document.getElementById('filteredCount').textContent = filtered.length;
   const hasFilter = state.selectedTag !== 'ALL' || state.searchQuery.trim() !== '';
   document.getElementById('resetFiltersBtn').classList.toggle('show', hasFilter);
+  renderShelf(filtered);
 
   const emptyState = document.getElementById('emptyState');
   const gridView = document.getElementById('gridView');
@@ -1219,9 +1433,9 @@ function renderBooks() {
         <button type="button" data-edit-id="${book.id}" class="row-cover" aria-label="${escapeHtml(book.title)} 표지·정보 수정">${renderCoverMarkup(book, 'thumb')}</button>
         <div class="row-main">
           <h3 class="row-title">${escapeHtml(book.title)}</h3>
-          <p class="row-sub">${escapeHtml(book.author)}${publisher}</p>
-          <div class="row-tagline">
-            <button type="button" data-filter-tag="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="row-tag">${escapeHtml(book.tag)}</button>
+          <div class="row-meta">
+            <p class="row-sub">${escapeHtml(book.author)}${publisher}</p>
+            <button type="button" data-filter-tag="${escapeHtml(book.tag)}" title="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="row-tag">${escapeHtml(book.tag)}</button>
           </div>
         </div>
         <button type="button" data-edit-id="${book.id}" class="row-edit-btn">수정</button>
@@ -1440,14 +1654,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('click', e => {
     const editBtn = e.target.closest('[data-edit-id]');
-    if (editBtn) { openBookModal(editBtn.dataset.editId); return; }
+    if (editBtn) { closeCoverPreview(); openBookModal(editBtn.dataset.editId); return; }
     const tagBtn = e.target.closest('[data-filter-tag]');
     if (tagBtn) {
+      closeCoverPreview();
       state.selectedTag = tagBtn.dataset.filterTag;
       renderTagFilters();
       renderBooks();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  });
+
+  /* ---------- 책등 책장 조작: 탭/클릭 또는 꾹 누르기(300ms) → 표지 팝업 ---------- */
+  const shelfRowsEl = document.getElementById('shelfRows');
+  let pressTimer = null;
+  let longPressFired = false;
+  let pressOrigin = null;
+  const clearPress = () => {
+    clearTimeout(pressTimer);
+    pressTimer = null;
+    pressOrigin = null;
+  };
+  shelfRowsEl.addEventListener('pointerdown', e => {
+    const spine = e.target.closest('.spine');
+    if (!spine) return;
+    longPressFired = false;
+    pressOrigin = { x: e.clientX, y: e.clientY };
+    spine.classList.add('pressing');
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => {
+      longPressFired = true;
+      spine.classList.remove('pressing');
+      openCoverPreview(spine.dataset.spineId);
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (err) {}
+    }, 300);
+  });
+  const endPress = e => {
+    clearPress();
+    const spine = e.target.closest ? e.target.closest('.spine') : null;
+    if (spine) spine.classList.remove('pressing');
+    document.querySelectorAll('.spine.pressing').forEach(el => el.classList.remove('pressing'));
+  };
+  shelfRowsEl.addEventListener('pointerup', endPress);
+  shelfRowsEl.addEventListener('pointercancel', endPress);
+  shelfRowsEl.addEventListener('pointerleave', endPress);
+  shelfRowsEl.addEventListener('pointermove', e => {
+    if (!pressOrigin) return;
+    if (Math.abs(e.clientX - pressOrigin.x) > 8 || Math.abs(e.clientY - pressOrigin.y) > 8) {
+      clearPress();
+      document.querySelectorAll('.spine.pressing').forEach(el => el.classList.remove('pressing'));
+    }
+  });
+  shelfRowsEl.addEventListener('click', e => {
+    const spine = e.target.closest('.spine');
+    if (!spine) return;
+    if (longPressFired) { longPressFired = false; return; }
+    openCoverPreview(spine.dataset.spineId);
+  });
+  // 모바일에서 꾹 누를 때 브라우저의 이미지 저장·텍스트 선택 메뉴가 뜨지 않도록
+  shelfRowsEl.addEventListener('contextmenu', e => { if (e.target.closest('.spine')) e.preventDefault(); });
+  shelfRowsEl.addEventListener('selectstart', e => { if (e.target.closest('.spine')) e.preventDefault(); });
+
+  document.getElementById('coverPopCloseBtn').addEventListener('click', closeCoverPreview);
+  document.getElementById('coverPopDismissBtn').addEventListener('click', closeCoverPreview);
+  document.getElementById('coverPopModal').addEventListener('click', e => {
+    if (e.target.id === 'coverPopModal') closeCoverPreview();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeCoverPreview();
+  });
+
+  let shelfResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(shelfResizeTimer);
+    shelfResizeTimer = setTimeout(() => renderShelf(getFilteredBooks()), 150);
   });
 
   document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
