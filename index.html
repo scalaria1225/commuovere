@@ -378,12 +378,15 @@
     .book-row:nth-last-child(2):nth-child(odd) { border-bottom: none; }
   }
 
-  /* ---------- 책등 책장 (검색 영역과 목록 사이) ---------- */
+  /* ---------- 책등 책장 (검색 영역과 목록 사이) ----------
+     208권을 3줄 선반에 꽂고, 선반 3줄이 한 스크롤 영역 안에서 좌우로 함께 움직입니다.
+     책등 폭을 21~27px로 넓혀 제목을 세로로 넣고, 탭하거나 꾹 누르면 표지 팝업이 뜹니다. */
   .shelf-card {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 7px 11px 9px;
+    padding: 7px 11px 6px;
     box-shadow: var(--shadow-sm);
     --shelf-board: #3B3026;
     --shelf-board-light: rgba(255, 255, 255, 0.18);
@@ -398,35 +401,79 @@
   .shelf-title { font-size: 11px; font-weight: 700; color: var(--text-2); letter-spacing: -0.01em; }
   .shelf-title span { font-weight: 600; color: var(--muted); margin-left: 4px; }
   .shelf-hint { font-size: 10px; color: var(--muted); white-space: nowrap; }
-  .shelf-rows { display: flex; flex-direction: column; gap: 6px; }
+  .shelf-viewport { position: relative; }
+  .shelf-scroll {
+    overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding-bottom: 3px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 113, 108, 0.4) transparent;
+  }
+  .shelf-scroll::-webkit-scrollbar { height: 5px; }
+  .shelf-scroll::-webkit-scrollbar-track { background: transparent; }
+  .shelf-scroll::-webkit-scrollbar-thumb {
+    background: rgba(120, 113, 108, 0.35);
+    border-radius: 999px;
+  }
+  .shelf-scroll::-webkit-scrollbar-thumb:hover { background: rgba(120, 113, 108, 0.55); }
+  /* 오른쪽 끝에 책이 더 있다는 표시 — 스크롤 끝에 닿으면 사라진다 */
+  .shelf-fade {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 22px;
+    pointer-events: none; border-radius: 0 6px 6px 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, var(--surface) 82%);
+    opacity: 1; transition: opacity 0.18s ease;
+  }
+  .shelf-fade.off { opacity: 0; }
+  .shelf-rows { display: flex; flex-direction: column; gap: 4px; width: max-content; min-width: 100%; }
   .shelf-row {
     display: flex; align-items: flex-end; justify-content: flex-start;
-    gap: 0.5px; height: 45px; padding: 0 1px 1px;
-    border-bottom: 2px solid var(--shelf-board);
-    box-shadow: inset 0 -1px 0 var(--shelf-board-light), 0 4px 6px -4px rgba(28, 25, 23, 0.4);
+    gap: 1.5px; width: max-content; min-width: 100%;
+    padding: 0 2px 1px;
+    border-bottom: 3px solid var(--shelf-board);
+    border-radius: 0 0 1px 1px;
+    box-shadow: inset 0 -1px 0 var(--shelf-board-light), 0 4px 6px -3px rgba(28, 25, 23, 0.35);
   }
   .spine {
-    flex: 0 1 0;
+    flex: 0 0 auto;
     position: relative;
-    min-width: 2px;
-    max-width: var(--spine-max, 18px);
-    height: var(--spine-h, 40px);
-    padding: 0; border: none; border-radius: 1.5px 1.5px 0 0;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(0, 0, 0, 0.06) 62%, rgba(0, 0, 0, 0.16) 100%);
-    box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.12);
+    width: var(--spine-w, 24px);
+    height: var(--spine-h, 92px);
+    padding: 0; border: none; border-radius: 2px 2px 0 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    background-image:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(255, 255, 255, 0.26) 7%, rgba(255, 255, 255, 0.05) 40%,
+        rgba(0, 0, 0, 0.03) 62%, rgba(0, 0, 0, 0.16) 90%, rgba(0, 0, 0, 0.34) 100%);
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.14), inset 0 -4px 5px -4px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
     transition: transform 0.12s ease, filter 0.12s ease;
     cursor: pointer;
     user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-    touch-action: manipulation;
+    touch-action: pan-x pan-y;
     -webkit-tap-highlight-color: transparent;
   }
+  .spine-title {
+    display: block;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    font-size: 10px; font-weight: 600;
+    line-height: 1.06; letter-spacing: -0.04em;
+    margin-top: 4px;
+    max-height: calc(var(--spine-h, 92px) - 9px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: var(--spine-shadow, none);
+    pointer-events: none;
+  }
+  /* 책등 아래쪽 띠선 — 실제 책등처럼 */
   .spine::after {
-    content: ''; position: absolute; left: 20%; right: 20%; bottom: 3px;
-    height: 1.5px; border-radius: 1px; background: rgba(255, 255, 255, 0.3);
+    content: ''; position: absolute; left: 17%; right: 17%; bottom: 4px;
+    height: 1.5px; border-radius: 1px;
+    background: currentColor; opacity: 0.35;
   }
   .spine:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   @media (hover: hover) and (pointer: fine) {
-    .spine:hover { transform: translateY(-4px); filter: brightness(1.12); z-index: 2; }
+    .spine:hover { transform: translateY(-3px); filter: brightness(1.08); z-index: 2; }
   }
   .spine.pressing { transform: translateY(-2px); filter: brightness(1.08); }
   /* 책등을 꾹 눌렀을 때 표지 팝업 */
@@ -621,9 +668,14 @@
   <section id="shelfCard" class="shelf-card" aria-label="책등 책장">
     <div class="shelf-head">
       <span class="shelf-title">책등 책장<span id="shelfCount">0권</span></span>
-      <span class="shelf-hint">책등을 꾹 누르면 표지</span>
+      <span class="shelf-hint">좌우 스크롤 ⇄ · 꾹 누르면 표지</span>
     </div>
-    <div id="shelfRows" class="shelf-rows"></div>
+    <div class="shelf-viewport">
+      <div id="shelfScroll" class="shelf-scroll">
+        <div id="shelfRows" class="shelf-rows"></div>
+      </div>
+      <div id="shelfFade" class="shelf-fade" aria-hidden="true"></div>
+    </div>
   </section>
 
   <div class="meta-bar">
@@ -1288,8 +1340,9 @@ function renderCoverMarkup(book, size) {
 
 /* ---------- 책등 책장 ----------
    검색·정렬·태그 칩 아래에 그림책을 책등만 꽂아 둔 선반으로 보여 줍니다.
-   390px 휴대폰에서는 208권이 3줄, 넓은 화면에서는 2줄에 들어가도록
-   줄 수를 나눠 균등 배분하고, 책등은 flex-grow로 남는 폭을 나눠가집니다. */
+   휴대폰 208권은 3줄 선반에 균등 분할하고, 선반 3줄이 한 스크롤 영역 안에서
+   좌우로 함께 움직입니다. 책등 폭(21~27px)에 제목을 세로로 넣고,
+   탭하거나 꾹 누르면(300ms) 표지 팝업이 열립니다. */
 function hashNum(str) {
   let h = 0;
   const s = String(str);
@@ -1320,42 +1373,101 @@ function hexToHsl(hex) {
   return [h, s * 100, l * 100];
 }
 
-// 책등 색 — 책의 주제 태그 색을 바탕으로 책마다 조금씩 다른 색조·밝기를 준다.
-function spineColor(book, seed) {
+// 책등 색 — 태그 색의 색조를 바탕으로 밝기를 딥·중간·파스텔·아이보리로 나눠 실제 책장처럼 보이게.
+// 밝은 책등에는 짙은 글자, 짙은 책등에는 흰 글자를 주어 모든 제목이 선명하게 읽히도록 합니다.
+const SPINE_TIERS = [
+  { l: 30, s: 1.0 },
+  { l: 36, s: 0.95 },
+  { l: 43, s: 0.9 },
+  { l: 50, s: 0.82 },
+  { l: 58, s: 0.6 },
+  { l: 68, s: 0.5 },
+  { l: 78, s: 0.42 }
+];
+
+function spineStyle(book, seed) {
   const base = hexToHsl(getTagStyle(book.tag).cover);
-  const h = Math.round((base[0] + ((seed % 30) - 15) + 360) % 360);
-  const s = Math.round(Math.min(52, Math.max(22, base[1] * 0.72)));
-  const l = Math.round(34 + (seed % 6) * 3); // 34~49%
-  return `hsl(${h} ${s}% ${l}%)`;
+  const tier = SPINE_TIERS[seed % SPINE_TIERS.length];
+  const h = Math.round((base[0] + ((seed % 49) - 24) + 360) % 360);
+  const s = Math.round(Math.min(62, Math.max(16, base[1] * tier.s)));
+  const l = Math.round(tier.l + (((seed >> 3) % 3) - 1) * 2);
+  // 글자색은 흰색·짙은 색 중 대비가 더 좋은 쪽을 골라 어떤 책등에서도 제목이 선명하도록
+  const lum = hslLuminance(h, s, l);
+  const light = lum > 0.21;
+  return {
+    bg: `hsl(${h} ${s}% ${l}%)`,
+    text: light ? '#1C1917' : '#FFFFFF',
+    shadow: light ? '0 1px 0 rgba(255, 255, 255, 0.45)' : '0 1px 2px rgba(0, 0, 0, 0.35)'
+  };
+}
+
+function hslLuminance(h, s, l) {
+  const sn = s / 100;
+  const ln = l / 100;
+  const c = (1 - Math.abs(2 * ln - 1)) * sn;
+  const hp = h / 60;
+  const x = c * (1 - Math.abs((hp % 2) - 1));
+  let rgb = [0, 0, 0];
+  if (hp < 1) rgb = [c, x, 0];
+  else if (hp < 2) rgb = [x, c, 0];
+  else if (hp < 3) rgb = [0, c, x];
+  else if (hp < 4) rgb = [0, x, c];
+  else if (hp < 5) rgb = [x, 0, c];
+  else rgb = [c, 0, x];
+  const m = ln - c / 2;
+  const [r, g, b] = rgb.map(v => {
+    const ch = v + m;
+    return ch <= 0.03928 ? ch / 12.92 : Math.pow((ch + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function updateShelfFade() {
+  const scrollEl = document.getElementById('shelfScroll');
+  const fadeEl = document.getElementById('shelfFade');
+  if (!scrollEl || !fadeEl) return;
+  const more = scrollEl.scrollLeft + scrollEl.clientWidth < scrollEl.scrollWidth - 2;
+  fadeEl.classList.toggle('off', !more);
 }
 
 function renderShelf(books) {
   const card = document.getElementById('shelfCard');
   const rowsEl = document.getElementById('shelfRows');
-  if (!card || !rowsEl) return;
+  const scrollEl = document.getElementById('shelfScroll');
+  if (!card || !rowsEl || !scrollEl) return;
   if (!books.length) { card.style.display = 'none'; return; }
   card.style.display = '';
   document.getElementById('shelfCount').textContent = `${books.length}권`;
 
-  const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
-  const maxRows = viewportWidth >= 720 ? 2 : 3;
-  const rows = Math.max(1, Math.min(maxRows, Math.ceil(books.length / 5)));
+  const prevScroll = scrollEl.scrollLeft;
+  const rows = books.length <= 4 ? 1 : books.length <= 12 ? 2 : 3;
   const perRow = Math.ceil(books.length / rows);
-  const innerWidth = rowsEl.clientWidth || viewportWidth - 52;
-
+  const gap = 1.5;
+  let widest = 0;
   let html = '';
+
   for (let r = 0; r < rows; r++) {
     const slice = books.slice(r * perRow, (r + 1) * perRow);
     if (!slice.length) break;
-    const spineMax = Math.round(Math.min(26, Math.max(6, (innerWidth * 1.45) / slice.length)));
-    html += `<div class="shelf-row" style="--spine-max:${spineMax}px;">` + slice.map(book => {
+    let rowWidth = 4; // 선반 좌우 여백
+    html += '<div class="shelf-row">' + slice.map(book => {
       const seed = hashNum(book.id + '|' + book.title);
-      const height = 29 + (seed % 12); // 29~40px
-      const grow = 0.8 + ((seed >> 5) % 40) / 100; // 0.80~1.19
-      return `<button type="button" class="spine" data-spine-id="${book.id}" title="${escapeHtml(book.title)}" aria-label="${escapeHtml(book.title)} 표지 보기" style="--spine-h:${height}px;flex-grow:${grow.toFixed(2)};background-color:${spineColor(book, seed)};"></button>`;
+      const width = 21 + (seed % 4) * 2;   // 21·23·25·27px
+      const height = 82 + (seed % 21);     // 82~102px
+      const css = spineStyle(book, seed);
+      rowWidth += width + gap;
+      return `<button type="button" class="spine" data-spine-id="${book.id}" title="${escapeHtml(book.title)}" aria-label="${escapeHtml(book.title)} 표지 보기" style="--spine-w:${width}px;--spine-h:${height}px;background-color:${css.bg};color:${css.text};--spine-shadow:${css.shadow};"><span class="spine-title">${escapeHtml(book.title)}</span></button>`;
     }).join('') + '</div>';
+    widest = Math.max(widest, Math.ceil(rowWidth - gap));
   }
+
   rowsEl.innerHTML = html;
+  // 세 줄 선반의 폭을 같게 맞춰야 선반판이 끊기지 않고 끝까지 이어집니다.
+  const rowWidth = Math.max(widest, scrollEl.clientWidth || 0);
+  rowsEl.style.width = rowWidth + 'px';
+  rowsEl.querySelectorAll('.shelf-row').forEach(row => { row.style.width = rowWidth + 'px'; });
+  scrollEl.scrollLeft = Math.max(0, Math.min(prevScroll, rowWidth - scrollEl.clientWidth));
+  updateShelfFade();
 }
 
 let coverOpenedAt = 0;
@@ -1668,52 +1780,66 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ---------- 책등 책장 조작: 탭/클릭 또는 꾹 누르기(300ms) → 표지 팝업 ---------- */
-  const shelfRowsEl = document.getElementById('shelfRows');
+  /* ---------- 책등 책장 조작 ----------
+     가로 스크롤(드래그)과 탭·롱프레스를 나눕니다.
+     8px 넘게 밀었거나 브라우저가 스크롤을 가져가면(pointercancel) 클릭으로 처리하지 않습니다. */
+  const shelfRowsEl = document.getElementById('shelfScroll');
   let pressTimer = null;
   let longPressFired = false;
   let pressOrigin = null;
+  let isDragging = false;
+  const DRAG_SLOP = 8;
   const clearPress = () => {
     clearTimeout(pressTimer);
     pressTimer = null;
-    pressOrigin = null;
   };
   shelfRowsEl.addEventListener('pointerdown', e => {
     const spine = e.target.closest('.spine');
     if (!spine) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     longPressFired = false;
+    isDragging = false;
     pressOrigin = { x: e.clientX, y: e.clientY };
     spine.classList.add('pressing');
     clearTimeout(pressTimer);
     pressTimer = setTimeout(() => {
+      pressTimer = null;
+      if (isDragging) return;
       longPressFired = true;
       spine.classList.remove('pressing');
       openCoverPreview(spine.dataset.spineId);
       try { if (navigator.vibrate) navigator.vibrate(10); } catch (err) {}
     }, 300);
   });
-  const endPress = e => {
-    clearPress();
-    const spine = e.target.closest ? e.target.closest('.spine') : null;
-    if (spine) spine.classList.remove('pressing');
-    document.querySelectorAll('.spine.pressing').forEach(el => el.classList.remove('pressing'));
-  };
-  shelfRowsEl.addEventListener('pointerup', endPress);
-  shelfRowsEl.addEventListener('pointercancel', endPress);
-  shelfRowsEl.addEventListener('pointerleave', endPress);
   shelfRowsEl.addEventListener('pointermove', e => {
     if (!pressOrigin) return;
-    if (Math.abs(e.clientX - pressOrigin.x) > 8 || Math.abs(e.clientY - pressOrigin.y) > 8) {
+    if (Math.abs(e.clientX - pressOrigin.x) > DRAG_SLOP || Math.abs(e.clientY - pressOrigin.y) > DRAG_SLOP) {
+      isDragging = true;
       clearPress();
-      document.querySelectorAll('.spine.pressing').forEach(el => el.classList.remove('pressing'));
+      shelfRowsEl.querySelectorAll('.spine.pressing').forEach(el => el.classList.remove('pressing'));
     }
   });
+  const endPress = e => {
+    clearPress();
+    pressOrigin = null;
+    const spine = e && e.target && e.target.closest ? e.target.closest('.spine') : null;
+    if (spine) spine.classList.remove('pressing');
+    shelfRowsEl.querySelectorAll('.spine.pressing').forEach(el => el.classList.remove('pressing'));
+  };
+  shelfRowsEl.addEventListener('pointerup', endPress);
+  shelfRowsEl.addEventListener('pointercancel', e => {
+    isDragging = true; // 스크롤이 시작된 것이므로 손을 뗀 뒤의 클릭은 무시
+    endPress(e);
+  });
+  shelfRowsEl.addEventListener('pointerleave', endPress);
   shelfRowsEl.addEventListener('click', e => {
     const spine = e.target.closest('.spine');
     if (!spine) return;
     if (longPressFired) { longPressFired = false; return; }
+    if (isDragging) { isDragging = false; return; }
     openCoverPreview(spine.dataset.spineId);
   });
+  shelfRowsEl.addEventListener('scroll', updateShelfFade, { passive: true });
   // 모바일에서 꾹 누를 때 브라우저의 이미지 저장·텍스트 선택 메뉴가 뜨지 않도록
   shelfRowsEl.addEventListener('contextmenu', e => { if (e.target.closest('.spine')) e.preventDefault(); });
   shelfRowsEl.addEventListener('selectstart', e => { if (e.target.closest('.spine')) e.preventDefault(); });
