@@ -352,24 +352,37 @@
     letter-spacing: -0.015em; color: var(--text); overflow-wrap: anywhere;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  /* 태그를 작가·출판사와 같은 줄 오른쪽에 붙여 두 줄짜리 행으로 */
+  /* 작가·출판사 줄 */
   .row-meta { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .row-sub {
     margin: 0; flex: 1 1 auto; min-width: 0;
     font-size: 11px; line-height: 1.3; color: var(--text-2);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  /* 태그와 수정 버튼을 한 묶음으로 — 높이와 세로 정렬을 같게 */
+  .row-actions {
+    display: flex; align-items: center; justify-content: flex-end;
+    gap: 6px; flex-shrink: 0; min-width: 0;
+  }
   .row-tag {
-    flex: 0 0 auto; display: inline-block; max-width: 52%; padding: 1px 6px; border-radius: 5px;
-    font-size: 10px; font-weight: 600; line-height: 1.55;
+    flex: 0 1 auto; display: block; min-width: 0; height: 24px; line-height: 24px;
+    max-width: 104px; padding: 0 7px; border-radius: 6px;
+    font-size: 10px; font-weight: 600; text-align: center;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .row-edit-btn {
-    flex-shrink: 0; align-self: center; padding: 4px 7px; border-radius: 6px;
+    flex: 0 0 auto; display: block; height: 24px; line-height: 22px;
+    padding: 0 7px; border-radius: 6px;
     border: 1px solid var(--border); background: var(--surface); color: var(--muted);
     font-size: 10.5px; font-weight: 600; white-space: nowrap;
   }
   .row-edit-btn:hover { color: var(--text); border-color: var(--muted); }
+  @media (max-width: 359px) {
+    .book-row { gap: 7px; padding: 7px 8px; }
+    .row-actions { gap: 5px; }
+    .row-tag { max-width: 76px; padding: 0 6px; }
+    .row-edit-btn { padding: 0 6px; }
+  }
   @media (min-width: 720px) {
     .list-view.show { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .book-row { padding: 8px 14px; }
@@ -1550,10 +1563,12 @@ function renderBooks() {
           <h3 class="row-title">${escapeHtml(book.title)}</h3>
           <div class="row-meta">
             <p class="row-sub">${escapeHtml(book.author)}${publisher}</p>
-            <button type="button" data-filter-tag="${escapeHtml(book.tag)}" title="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="row-tag">${escapeHtml(book.tag)}</button>
           </div>
         </div>
-        <button type="button" data-edit-id="${book.id}" class="row-edit-btn">수정</button>
+        <div class="row-actions">
+          <button type="button" data-filter-tag="${escapeHtml(book.tag)}" title="${escapeHtml(book.tag)}" style="background:${style.bg};color:${style.text};" class="row-tag">${escapeHtml(book.tag)}</button>
+          <button type="button" data-edit-id="${book.id}" class="row-edit-btn">수정</button>
+        </div>
       </article>`;
     }).join('');
   }
